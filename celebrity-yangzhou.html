@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>杨舟 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to bottom, #0a0a0f, #14141f); color: white; min-height: 100vh; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tab-active { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    .avatar-container { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+    .avatar-container img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  </style>
+</head>
+<body>
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="preview.html" class="text-2xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-6 text-gray-400">
+            <a href="marketplace.html" class="hover:text-white transition-colors">市场</a>
+            <a href="celebrities.html" class="text-white">名人</a>
+            <a href="#" class="hover:text-white transition-colors">收藏</a>
+          </div>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">连接钱包</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/3">
+          <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+            <div class="avatar-container"><img src="images/celebrities/yangzhou.jpg" alt="杨舟"></div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-sm">⭐ 达人</span>
+            <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-sm">💼 商业</span>
+          </div>
+        </div>
+        <div class="lg:w-2/3">
+          <h1 class="text-4xl font-bold mb-2">杨舟</h1>
+          <p class="text-xl text-gray-400 mb-4">智选择优集团创始人兼执行总裁 · 环球旅行家</p>
+          <p class="text-gray-400 mb-6">智选择优集团创始人兼执行总裁、新加坡浙商总会常务副会长、新加坡狮子会前内阁区域主席。环球旅行家、文化观察者，致力于推广新加坡教育与国际路径服务。</p>
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">TR-VAP</div><div class="text-xl font-bold gradient-text">$3,000/h</div></div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">时碎卡总量</div><div class="text-xl font-bold gradient-text">393,120</div></div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">首次发行量</div><div class="text-xl font-bold gradient-text">39,312</div></div>
+          </div>
+          
+          <!-- 交易按钮 -->
+          <a href="trade-yangzhou.html" class="inline-block w-full sm:w-auto px-8 py-3 mb-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium text-center hover:opacity-90 transition-opacity">
+            立即交易
+          </a>
+          
+          <div class="flex gap-2 border-b border-gray-800 pb-4">
+            <button class="px-4 py-2 rounded-full tab-active text-sm font-medium">简介</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">商品(3)</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">资讯</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">发行数据</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">动态</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">名人简介</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">杨舟，智选择优集团创始人兼执行总裁、新加坡浙商总会常务副会长、新加坡狮子会前内阁区域主席、亚太杰出企业家协会名誉会长、新加坡青少年与儿童教育协会荣誉会长。</p>
+            <p class="text-gray-400 leading-relaxed">作为环球旅行家和文化观察者，杨舟致力于推广新加坡教育与国际路径服务，打破留学信息壁垒，搭建新加坡教育与国际路径服务体系。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">主要成就</h2>
+            <div class="space-y-4">
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2009年</div><div><div class="font-medium">创立智选择优</div><p class="text-sm text-gray-400">创办新加坡国际教育与留学规划品牌，打破留学信息壁垒，搭建新加坡教育与国际路径服务体系</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2019年12月</div><div><div class="font-medium">担任新加坡浙商总会副会长</div><p class="text-sm text-gray-400">以新加坡浙商总会副会长的身份出席并分享大会流程亮点与商界互动，展示其在海外商协会的实际影响力</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2022年6月</div><div><div class="font-medium">出版《从"新"出发》</div><p class="text-sm text-gray-400">发布留学经验图书，分享国际教育心得</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2025年11月</div><div><div class="font-medium">参与浙商大会组织</div><p class="text-sm text-gray-400">担任浙商大会组织委员会副会长成员之一，与全球浙商共议发展</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">发行数据</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between"><span class="text-gray-400">TR-VAP</span><span class="font-medium">$3,000/h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">年度小时</span><span class="font-medium">84h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时间资产</span><span class="font-medium">$252,000</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">基础估值</span><span class="font-medium">$327,600</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">最终估值</span><span class="font-medium gradient-text">$393,120</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡总量</span><span class="font-medium">393,120</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">首次发行量</span><span class="font-medium">39,312 (10%)</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡单价</span><span class="font-medium">$1.00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">时间资产商品</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-xs">线上</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">聊天</span></div>
+          <h3 class="text-lg font-bold mb-2">「新加坡布局」国际教育与长期发展交流会</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察全球机遇，校准国际路径。杨舟的「新加坡布局」国际教育与长期发展交流会，为您提供专业的国际视野与路径规划解析。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>180min/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>20次/年</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">活动</span></div>
+          <h3 class="text-lg font-bold mb-2">「在世界中」领导力私享会</h3>
+          <p class="text-sm text-gray-400 mb-4">超越文化边界，塑造全球领导力。杨舟的「在世界中」领导力私享会，是一次通向全球视野、跨文化影响力与长期战略定力的深度探索。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>240min/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>6次/年</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-xs">实物</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">书籍</span></div>
+          <h3 class="text-lg font-bold mb-2">签名《从"新"出发》书籍</h3>
+          <p class="text-sm text-gray-400 mb-4">限量50册，突破与启航的思想信物。杨舟签名版《从"新"出发》，是一款独一无二的限量收藏品。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>限量50册</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">最新资讯</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg></div>
+          <div class="flex-1">
+            <h3 class="font-bold mb-2">新加坡留学教育与移民大揭秘——同乡会五月月度沙龙成功举办</h3>
+            <p class="text-gray-400 text-sm mb-3">在刚刚过去的五月，新加坡贵州同乡会五月月度沙龙之"新加坡留学教育与移民大揭秘"在善济慈善中心如期举行。此次沙龙由同乡会副会长杨舟先生组织，为大家带来一场关于新加坡留学与移民的精彩演讲。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500"><span>新加坡贵州同乡会公众号</span><span>2024年6月</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">名人动态</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">🌏</span></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2"><span class="font-bold">杨舟</span><span class="text-gray-500 text-sm">刚刚入驻</span></div>
+            <p class="text-gray-300 mb-4">大家好，我是杨舟！很荣幸加入点时成金平台。作为智选择优集团创始人，我致力于帮助更多家庭了解新加坡教育与移民机会。在这里，我将分享关于国际教育、全球领导力、跨文化交流的见解。期待与各位一起探索更广阔的世界！</p>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg><span>1,567</span></button>
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg><span>423</span></button>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700/50">
+              <div class="flex gap-3 mb-4"><div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">👤</div><div class="flex-1"><input type="text" placeholder="写下你的评论..." class="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm focus:outline-none focus:border-indigo-500"></div></div>
+              <div class="space-y-4">
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-xs">M</div><div><div class="flex items-center gap-2"><span class="font-medium text-sm">MomOfTwo</span><span class="text-gray-500 text-xs">3小时前</span></div><p class="text-gray-400 text-sm mt-1">正好在考虑新加坡留学，杨老师的分享太及时了！🎓</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800"><div class="max-w-7xl mx-auto text-center text-gray-500 text-sm">© 2025 点时成金科技集团. All rights reserved.</div></footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>香港小神仙 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to bottom, #0a0a0f, #14141f); color: white; min-height: 100vh; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tab-active { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    .avatar-container { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+    .avatar-container img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  </style>
+</head>
+<body>
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="preview.html" class="text-2xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-6 text-gray-400">
+            <a href="marketplace.html" class="hover:text-white transition-colors">市场</a>
+            <a href="celebrities.html" class="text-white">名人</a>
+            <a href="#" class="hover:text-white transition-colors">收藏</a>
+          </div>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">连接钱包</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/3">
+          <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+            <div class="avatar-container"><img src="images/celebrities/xiaoshenxian.png" alt="香港小神仙"></div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm">📚 人文</span>
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-sm">⭐ 达人</span>
+          </div>
+        </div>
+        <div class="lg:w-2/3">
+          <h1 class="text-4xl font-bold mb-2">香港小神仙</h1>
+          <p class="text-xl text-gray-400 mb-4">香港文化推广者 · 风水命理专家 · 小红书头部KOL</p>
+          <p class="text-gray-400 mb-6">香港文化推广者、风水命理专家，现居香港。拥有小红书8.6万粉丝，微信视频号1.8万粉丝。3岁开启命理学启蒙，15岁出道从业，从业30年，被称为"香港最准的命理大师"。</p>
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">TR-VAP</div><div class="text-xl font-bold gradient-text">$4,500/h</div></div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">时碎卡总量</div><div class="text-xl font-bold gradient-text">224,640</div></div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">首次发行量</div><div class="text-xl font-bold gradient-text">22,464</div></div>
+          </div>
+          
+          <!-- 交易按钮 -->
+          <a href="trade-xiaoshenxian.html" class="inline-block w-full sm:w-auto px-8 py-3 mb-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium text-center hover:opacity-90 transition-opacity">
+            立即交易
+          </a>
+          
+          <div class="flex gap-2 border-b border-gray-800 pb-4">
+            <button class="px-4 py-2 rounded-full tab-active text-sm font-medium">简介</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">商品(3)</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">资讯</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">发行数据</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">动态</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">名人简介</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">香港小神仙，香港文化推广者、风水命理专家，现居香港。拥有小红书8.6万粉丝，微信视频号1.8万粉丝，是平台认证的传统文化（命理）博主、家居博主。</p>
+            <p class="text-gray-400 leading-relaxed mb-4">3岁开启命理学启蒙，15岁出道从业，从业30年，被称为"香港最准的命理大师"。长期深耕于传统命理学研究，现随大时代发展将传统命理学运用在现代社会学中。</p>
+            <p class="text-gray-400 leading-relaxed">她擅长将传统国学文化与现代社会相结合，通过线上直播、视频分享和线下活动，向广大粉丝传播香港传统文化与命理知识，内容深入浅出，深受年轻群体喜爱。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">主要成就</h2>
+            <div class="space-y-4">
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">3岁</div><div><div class="font-medium">命理学启蒙</div><p class="text-sm text-gray-400">开始接触和学习传统命理学知识</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">15岁</div><div><div class="font-medium">正式出道从业</div><p class="text-sm text-gray-400">开始专业从事命理咨询服务</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2019年</div><div><div class="font-medium">入驻新媒体平台</div><p class="text-sm text-gray-400">开始在抖音、小红书等平台分享香港文化与命理知识，快速积累粉丝</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2024年</div><div><div class="font-medium">小红书头部KOL</div><p class="text-sm text-gray-400">小红书粉丝突破8.6万，成为传统文化领域头部博主，被称为"香港最准的命理大师"</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">发行数据</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between"><span class="text-gray-400">TR-VAP</span><span class="font-medium">$4,500/h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">年度小时</span><span class="font-medium">48h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时间资产</span><span class="font-medium">$216,000</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">基础估值</span><span class="font-medium">$280,800</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">最终估值</span><span class="font-medium gradient-text">$336,960</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡总量</span><span class="font-medium">224,640</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">首次发行量</span><span class="font-medium">22,464 (10%)</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡单价</span><span class="font-medium">$1.50</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">时间资产商品</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-xs">线上</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">聊天</span></div>
+          <h3 class="text-lg font-bold mb-2">香港文化与命理探讨交流会</h3>
+          <p class="text-sm text-gray-400 mb-4">深入探索香港文化精髓与传统命理智慧。香港小神仙将为您揭开香港独特文化魅力与命理学的奥秘。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>120min/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>24次/年</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">活动</span></div>
+          <h3 class="text-lg font-bold mb-2">香港文化深度体验游</h3>
+          <p class="text-sm text-gray-400 mb-4">亲身感受香港的历史文化底蕴。香港小神仙将带您走访香港最具特色的文化地标，体验地道的香港风情。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>360min/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>6次/年</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-xs">实物</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">其他</span></div>
+          <h3 class="text-lg font-bold mb-2">命理文化限定伴手礼</h3>
+          <p class="text-sm text-gray-400 mb-4">传统文化与命理智慧的物化传承。香港小神仙亲自挑选或设计的文化限定伴手礼。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>限量50份</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">最新资讯</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg></div>
+          <div class="flex-1">
+            <h3 class="font-bold mb-2">2025年属「龙、蛇、猪、虎、猴」的你，打算怎么过小神仙说的这一关？</h3>
+            <p class="text-gray-400 text-sm mb-3">传统命理学是古人用时间统计出来的大数据库。在中国古代，只有帝王才可以接触到的文化遗产，现在你们都可以学习起来。小神仙希望把自己30年的传统文化知识与算命经验毫不保留地分享给大家。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500"><span>香港小神仙视频号</span><span>2025年2月</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">名人动态</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">🔮</span></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2"><span class="font-bold">香港小神仙</span><span class="text-gray-500 text-sm">刚刚入驻</span></div>
+            <p class="text-gray-300 mb-4">大家好！我是香港小神仙～很高兴加入点时成金平台！从业30年，我把传统命理学与现代生活结合，希望让更多人了解香港文化和国学智慧。期待在这里与各位分享命理知识、解答疑惑！</p>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg><span>2,876</span></button>
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 2020l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg><span>654</span></button>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700/50">
+              <div class="flex gap-3 mb-4"><div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">👤</div><div class="flex-1"><input type="text" placeholder="写下你的评论..." class="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm focus:outline-none focus:border-indigo-500"></div></div>
+              <div class="space-y-4">
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center text-xs">L</div><div><div class="flex items-center gap-2"><span class="font-medium text-sm">LuckyStar</span><span class="text-gray-500 text-xs">1小时前</span></div><p class="text-gray-400 text-sm mt-1">小神仙终于来了！想算一下今年的运势～🔮</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800"><div class="max-w-7xl mx-auto text-center text-gray-500 text-sm">© 2025 点时成金科技集团. All rights reserved.</div></footer>
+</body>
+</html>

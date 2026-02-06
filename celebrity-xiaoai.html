@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小艾大叔 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to bottom, #0a0a0f, #14141f); color: white; min-height: 100vh; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tab-active { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    .avatar-container { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+    .avatar-container img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  </style>
+</head>
+<body>
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="preview.html" class="text-2xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-6 text-gray-400">
+            <a href="marketplace.html" class="hover:text-white transition-colors">市场</a>
+            <a href="celebrities.html" class="text-white">名人</a>
+            <a href="#" class="hover:text-white transition-colors">收藏</a>
+          </div>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">连接钱包</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/3">
+          <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+            <div class="avatar-container"><img src="images/celebrities/xiaoai.jpg" alt="小艾大叔"></div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-sm">⭐ 达人</span>
+            <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-sm">💼 商业</span>
+          </div>
+        </div>
+        <div class="lg:w-2/3">
+          <h1 class="text-4xl font-bold mb-2">小艾大叔</h1>
+          <p class="text-xl text-gray-400 mb-4">（本名艾青）· 房产领域头部KOL · 城市观察者</p>
+          <p class="text-gray-400 mb-6">房产类短视频领域的头部创作者，早年曾任绿城蠡湖香樟园营销中心总经理。自2020年入驻哔哩哔哩以来，其以探访高端豪宅为主的视频凭借专业讲解与高质量制作迅速走红，截至2024年哔哩哔哩粉丝数达261.5万，抖音粉丝数突破100万。</p>
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">TR-VAP</div><div class="text-xl font-bold gradient-text">$6,500/h</div></div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">时碎卡总量</div><div class="text-xl font-bold gradient-text">449,280</div></div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"><div class="text-sm text-gray-400 mb-1">首次发行量</div><div class="text-xl font-bold gradient-text">44,928</div></div>
+          </div>
+          
+          <!-- 交易按钮 -->
+          <a href="trade-xiaoai.html" class="inline-block w-full sm:w-auto px-8 py-3 mb-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium text-center hover:opacity-90 transition-opacity">
+            立即交易
+          </a>
+          
+          <div class="flex gap-2 border-b border-gray-800 pb-4">
+            <button class="px-4 py-2 rounded-full tab-active text-sm font-medium">简介</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">商品(3)</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">资讯</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">发行数据</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">动态</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">名人简介</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">小艾大叔，本名艾青，是房产类短视频领域的头部创作者，早年曾任绿城蠡湖香樟园营销中心总经理。自2020年入驻哔哩哔哩以来，其以探访高端豪宅为主的视频凭借专业讲解与高质量制作迅速走红。</p>
+            <p class="text-gray-400 leading-relaxed mb-4">截至2024年哔哩哔哩粉丝数达261.5万。他同时活跃于抖音等平台，截至2025年抖音粉丝数突破100万。作品如《上海黄浦江畔浦西第一高豪宅》等通过直观的天文数字与平易近人的解说风格，展现顶级住宅细节并满足观众对富豪生活的窥探欲。</p>
+            <p class="text-gray-400 leading-relaxed">《单盘主义的时代样本》系列访谈深入探讨房地产营销的下半场，为还在寻找不同解法和声音的地产人提供更多视角。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">主要成就</h2>
+            <div class="space-y-4">
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2020年1月</div><div><div class="font-medium">创立"小艾大叔"IP</div><p class="text-sm text-gray-400">创立"小艾大叔"房地产内容IP，发布首个豪宅解析视频，标志性内容创作正式开启</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2020年5月</div><div><div class="font-medium">爆款内容走红</div><p class="text-sm text-gray-400">中式豪宅解读视频引发广泛关注，快速积累粉丝</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2021年3月</div><div><div class="font-medium">多平台布局</div><p class="text-sm text-gray-400">正式进入包括B站、抖音、微博等主要内容阵地，实现全域内容覆盖</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2021年6月</div><div><div class="font-medium">粉丝突破百万</div><p class="text-sm text-gray-400">B站粉丝突破100万，成为房地产垂类优质内容创作者之一</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2023年12月</div><div><div class="font-medium">全网百万级影响力</div><p class="text-sm text-gray-400">B站粉丝250万+，抖音、微博等平台粉丝各百万级，全网累计观众550万+</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">发行数据</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between"><span class="text-gray-400">TR-VAP</span><span class="font-medium">$6,500/h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">年度小时</span><span class="font-medium">96h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时间资产</span><span class="font-medium">$624,000</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">基础估值</span><span class="font-medium">$811,200</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">最终估值</span><span class="font-medium gradient-text">$973,440</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡总量</span><span class="font-medium">449,280</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">首次发行量</span><span class="font-medium">44,928 (10%)</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡单价</span><span class="font-medium">$2.17</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">时间资产商品</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-xs">线上</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">聊天</span></div>
+          <h3 class="text-lg font-bold mb-2">「一城一策」房产判断私享交流会</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察城市与房产，点亮您的决策之路。通过小艾大叔的深度分析与一对一交流，您将获得关于城市与房产市场的独特视角。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>180min/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>24次/年</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">活动</span></div>
+          <h3 class="text-lg font-bold mb-2">「城市实地」房产现场陪同私享</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察真实的城市脉动，铸就您的现场判断力。邀请您暂别屏幕与纸面，走进由"房产观察家"小艾大叔亲身引领的城市现场。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>240min/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div><div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>6次/年</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-xs">实物</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">其他</span></div>
+          <h3 class="text-lg font-bold mb-2">房产项目定制报告</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察房产，定制你的决策图谱。这不是一份通用报告，而是由"房产观察家"小艾大叔为你深度定制的专属决策框架。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>限量10份</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">最新资讯</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg></div>
+          <div class="flex-1">
+            <h3 class="font-bold mb-2">当房子越来越难卖，我们还能向谁学习？</h3>
+            <p class="text-gray-400 text-sm mb-3">《单盘主义的时代样本》第四期，两个多小时在这个充满不确定性的周期里，一个地产人，该如何看待这个行业，以及如何看待自己。不仅仅是为了记录，更是为了给还在寻找不同解法和声音的地产人，提供更多视角。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500"><span>真叫卢俊公众号</span><span>2026年1月</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">名人动态</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">🏠</span></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2"><span class="font-bold">小艾大叔</span><span class="text-gray-500 text-sm">刚刚入驻</span></div>
+            <p class="text-gray-300 mb-4">嘿，大家好！我是小艾大叔～很高兴加入点时成金！从绿城营销总到房产内容创作者，我用镜头记录了上千个豪宅故事。在这里，我将分享关于城市判断、房产决策、资产配置的思考。让我们一起看懂城市，读懂房产！</p>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg><span>3,421</span></button>
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg><span>892</span></button>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700/50">
+              <div class="flex gap-3 mb-4"><div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">👤</div><div class="flex-1"><input type="text" placeholder="写下你的评论..." class="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm focus:outline-none focus:border-indigo-500"></div></div>
+              <div class="space-y-4">
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center text-xs">F</div><div><div class="flex items-center gap-2"><span class="font-medium text-sm">FanBoy</span><span class="text-gray-500 text-xs">30分钟前</span></div><p class="text-gray-400 text-sm mt-1">艾叔终于来了！B站老粉报道！🏠🔥</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800"><div class="max-w-7xl mx-auto text-center text-gray-500 text-sm">© 2025 点时成金科技集团. All rights reserved.</div></footer>
+</body>
+</html>

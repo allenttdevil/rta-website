@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>历史成交 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0a0a0f; color: white; min-height: 100vh; }
+    .up { color: #10b981; }
+    .down { color: #ef4444; }
+  </style>
+</head>
+<body>
+  <!-- 导航 -->
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="trade-kaminski.html" class="text-gray-400 hover:text-white">← 返回</a>
+        <span class="font-bold">历史成交</span>
+        <button class="text-sm text-gray-400">导出</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 py-6">
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <div class="p-4 rounded-xl bg-gray-800/30 border border-gray-700">
+        <div class="text-xs text-gray-500">今日成交</div>
+        <div class="text-xl font-bold">12笔</div>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-800/30 border border-gray-700">
+        <div class="text-xs text-gray-500">今日成交额</div>
+        <div class="text-xl font-bold">25,680 RTA</div>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-800/30 border border-gray-700">
+        <div class="text-xs text-gray-500">累计成交</div>
+        <div class="text-xl font-bold">1,256笔</div>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-800/30 border border-gray-700">
+        <div class="text-xs text-gray-500">手续费</div>
+        <div class="text-xl font-bold">128.5 RTA</div>
+      </div>
+    </div>
+
+    <!-- 时间筛选 -->
+    <div class="flex gap-4 mb-6">
+      <button class="px-4 py-2 rounded-lg bg-indigo-600 text-sm">今日</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">昨日</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">近7天</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">近30天</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">自定义</button>
+    </div>
+
+    <!-- 成交列表 -->
+    <div class="bg-gray-900/30 rounded-xl border border-gray-800 overflow-hidden">
+      
+      <!-- 表头 -->
+      <div class="grid grid-cols-11 gap-4 px-4 py-3 border-b border-gray-800 text-xs text-gray-500">
+        <div class="col-span-2">成交时间</div>
+        <div class="col-span-2">名人/代码</div>
+        <div class="col-span-1">方向</div>
+        <div class="col-span-2 text-right">成交价</div>
+        <div class="col-span-2 text-right">数量</div>
+        <div class="col-span-2 text-right">成交额</div>
+      </div>
+
+      <!-- 成交记录 -->
+      <div class="divide-y divide-gray-800/50">
+
+        <div class="grid grid-cols-11 gap-4 px-4 py-4 items-center hover:bg-gray-800/20">
+          <div class="col-span-2 text-sm">
+            <div>02-05 14:32:18</div>
+            <div class="text-xs text-gray-500">限价成交</div>
+          </div>
+          <div class="col-span-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full overflow-hidden">
+                <img src="images/celebrities/kaminski.png" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-sm">卡明斯基</div>
+                <div class="text-xs text-gray-500 font-mono">000063</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1">
+            <span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">买入</span>
+          </div>
+          <div class="col-span-2 text-right">1.6500</div>
+          <div class="col-span-2 text-right">500</div>
+          <div class="col-span-2 text-right">825.00 RTA</div>
+        </div>
+
+        <div class="grid grid-cols-11 gap-4 px-4 py-4 items-center hover:bg-gray-800/20">
+          <div class="col-span-2 text-sm">
+            <div>02-05 14:15:33</div>
+            <div class="text-xs text-gray-500">市价成交</div>
+          </div>
+          <div class="col-span-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full overflow-hidden">
+                <img src="images/celebrities/caijie.jpg" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-sm">财姐水晶</div>
+                <div class="text-xs text-gray-500 font-mono">000096</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1">
+            <span class="px-2 py-1 rounded bg-red-500/20 text-red-400 text-xs">卖出</span>
+          </div>
+          <div class="col-span-2 text-right">1.3500</div>
+          <div class="col-span-2 text-right">200</div>
+          <div class="col-span-2 text-right">270.00 RTA</div>
+        </div>
+
+        <div class="grid grid-cols-11 gap-4 px-4 py-4 items-center hover:bg-gray-800/20">
+          <div class="col-span-2 text-sm">
+            <div>02-05 11:48:22</div>
+            <div class="text-xs text-gray-500">限价成交</div>
+          </div>
+          <div class="col-span-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full overflow-hidden">
+                <img src="images/celebrities/xiaoshenxian.png" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-sm">香港小神仙</div>
+                <div class="text-xs text-gray-500 font-mono">000033</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1">
+            <span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">买入</span>
+          </div>
+          <div class="col-span-2 text-right">1.4800</div>
+          <div class="col-span-2 text-right">1000</div>
+          <div class="col-span-2 text-right">1,480.00 RTA</div>
+        </div>
+
+        <div class="grid grid-cols-11 gap-4 px-4 py-4 items-center hover:bg-gray-800/20">
+          <div class="col-span-2 text-sm">
+            <div>02-05 10:23:15</div>
+            <div class="text-xs text-gray-500">止盈触发</div>
+          </div>
+          <div class="col-span-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full overflow-hidden">
+                <img src="images/celebrities/xiaoai.jpg" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-sm">小艾大叔</div>
+                <div class="text-xs text-gray-500 font-mono">000055</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1">
+            <span class="px-2 py-1 rounded bg-red-500/20 text-red-400 text-xs">卖出</span>
+          </div>
+          <div class="col-span-2 text-right">2.2000</div>
+          <div class="col-span-2 text-right">300</div>
+          <div class="col-span-2 text-right">660.00 RTA</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 分页 -->
+    <div class="flex justify-center gap-2 mt-6">
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">上一页</button>
+      <button class="px-4 py-2 rounded-lg bg-indigo-600 text-sm">1</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">2</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">3</button>
+      <button class="px-4 py-2 rounded-lg bg-gray-800 text-sm">下一页</button>
+    </div>
+
+  </div>
+
+</body>
+</html>

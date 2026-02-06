@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>香港小神仙 (000033) - 专业交易 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    * { scrollbar-width: thin; scrollbar-color: #374151 #1f2937; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1f2937; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+    body { background: #0a0a0f; color: white; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .up { color: #10b981; }
+    .down { color: #ef4444; }
+    .bg-up { background: rgba(16, 185, 129, 0.15); }
+    .bg-down { background: rgba(239, 68, 68, 0.15); }
+    .btn-buy { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .btn-sell { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+    .btn-buy:hover { opacity: 0.9; }
+    .btn-sell:hover { opacity: 0.9; }
+    .depth-bar { position: relative; }
+    .depth-bar::before { content: ''; position: absolute; top: 0; bottom: 0; z-index: 0; opacity: 0.2; }
+    .bid-bar::before { left: 0; background: #10b981; }
+    .ask-bar::before { right: 0; background: #ef4444; }
+    .active-tab { border-bottom: 2px solid #6366f1; color: white; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; }
+    .modal.show { display: flex; }
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #1f2937; padding: 12px 24px; border-radius: 8px; border: 1px solid #374151; z-index: 200; transition: transform 0.3s; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .order-row:hover { background: rgba(99, 102, 241, 0.1); cursor: pointer; }
+    .time-selector button.active { background: #6366f1; color: white; }
+  </style>
+</head>
+<body>
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast"></div>
+
+  <!-- 顶部导航 -->
+  <nav class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <div class="flex items-center gap-3">
+          <a href="marketplace-pro.html" class="text-gray-400 hover:text-white p-2 -ml-2 rounded-lg hover:bg-gray-800 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          </a>
+          
+          <!-- 名人选择器 -->
+          <div class="relative" id="celebritySelector">
+            <button id="celebBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-gray-800 transition-colors">
+              <div class="w-8 h-8 rounded-full overflow-hidden ring-2 ring-gray-700">
+                <img src="images/celebrities/xiaoshenxian.png" class="w-full h-full object-cover">
+              </div>
+              <div class="text-left">
+                <div class="font-bold text-sm leading-tight">香港小神仙</div>
+                <div class="text-xs text-gray-400 font-mono">000033</div>
+              </div>
+              <svg class="w-4 h-4 text-gray-500 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            
+            <!-- 下拉菜单 -->
+            <div id="celebMenu" class="hidden absolute top-full left-0 mt-1 w-72 bg-gray-900 border border-gray-700 rounded-xl shadow-2xl z-50 max-h-96 overflow-y-auto">
+              <div class="p-3 border-b border-gray-800">
+                <input type="text" placeholder="搜索名人..." class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+              <div class="p-2">
+                <div class="text-xs text-gray-500 px-3 py-2">热门</div>
+                <a href="trade-xiaoshenxian.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-indigo-600/20">
+                  <img src="images/celebrities/xiaoshenxian.png" class="w-8 h-8 rounded-full object-cover">
+                  <div class="flex-1">
+                    <div class="text-sm font-medium">香港小神仙</div>
+                    <div class="text-xs text-gray-500">000033 · <span class="up">-5.43%</span></div>
+                  </div>
+                  <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </a>
+                <a href="trade-caijie.html" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors">
+                  <img src="images/celebrities/caijie.jpg" class="w-8 h-8 rounded-full object-cover">
+                  <div class="flex-1">
+                    <div class="text-sm font-medium">财姐水晶</div>
+                    <div class="text-xs text-gray-500">000096 · <span class="up">+26.06%</span></div>
+                  </div>
+                </a>
+                <a href="trade-xiaoai.html" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors">
+                  <img src="images/celebrities/xiaoai.jpg" class="w-8 h-8 rounded-full object-cover">
+                  <div class="flex-1">
+                    <div class="text-sm font-medium">小艾大叔</div>
+                    <div class="text-xs text-gray-500">000055 · <span class="up">+25.75%</span></div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex gap-1">
+            <span class="px-2 py-0.5 rounded bg-gray-700 text-xs">商业</span>
+            <span class="px-2 py-0.5 rounded bg-gray-700 text-xs">新发</span>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+          <button onclick="toggleFavorite()" id="favBtn" class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-gray-700 text-sm hover:border-yellow-500/50 transition-colors">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>自选</span>
+          </button>
+          <button class="px-3 py-1.5 rounded-lg bg-indigo-600 text-sm font-medium">连接钱包</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 价格信息栏 -->
+  <div class="border-b border-gray-800 bg-gray-900/30">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-end justify-between">
+        <div class="flex items-baseline gap-3">
+          <span class="text-4xl font-bold up" id="currentPrice">1.4567</span>
+          <span class="text-lg text-gray-400">RTA</span>
+          <span class="text-lg up">-5.43%</span>
+        </div>
+        <div class="flex gap-4 text-sm">
+          <div class="text-right">
+            <div class="text-gray-500 text-xs">24h最高</div>
+            <div>1.5800</div>
+          </div>
+          <div class="text-right">
+            <div class="text-gray-500 text-xs">24h最低</div>
+            <div>1.3800</div>
+          </div>
+          <div class="text-right">
+            <div class="text-gray-500 text-xs">24h成交</div>
+            <div>10.95M</div>
+          </div>
+          <div class="text-right">
+            <div class="text-gray-500 text-xs">市值</div>
+            <div>$328K</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-4">
+    <div class="grid lg:grid-cols-3 gap-4">
+      
+      <!-- 左侧：图表 + 深度 -->
+      <div class="lg:col-span-2 space-y-4">
+        
+        <!-- 时间周期 -->
+        <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+          <div class="flex gap-1 time-selector">
+            <button onclick="changeTimeframe(this, '1m')" class="px-3 py-1.5 rounded text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">1分</button>
+            <button onclick="changeTimeframe(this, '5m')" class="px-3 py-1.5 rounded text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">5分</button>
+            <button onclick="changeTimeframe(this, '15m')" class="px-3 py-1.5 rounded text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">15分</button>
+            <button onclick="changeTimeframe(this, '1h')" class="px-3 py-1.5 rounded text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">1小时</button>
+            <button onclick="changeTimeframe(this, '4h')" class="px-3 py-1.5 rounded text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">4小时</button>
+            <button onclick="changeTimeframe(this, '1d')" class="px-3 py-1.5 rounded text-sm bg-indigo-600 text-white">日线</button>
+            <button onclick="changeTimeframe(this, '1w')" class="px-3 py-1.5 rounded text-sm text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">周线</button>
+          </div>
+          <button onclick="toggleIndicatorPanel()" class="text-sm text-gray-400 hover:text-white flex items-center gap-1">
+            <span>指标</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+          </button>
+        </div>
+
+        <!-- K线图容器 -->
+        <div class="relative h-96 bg-gray-900/50 rounded-lg border border-gray-800 overflow-hidden">
+          <div id="chart" class="absolute inset-0"></div>
+          <!-- 指标信息 -->
+          <div class="absolute top-2 left-2 text-xs text-gray-500 space-x-3">
+            <span>MA5: <span class="text-yellow-400">1.6923</span></span>
+            <span>MA10: <span class="text-purple-400">1.6543</span></span>
+            <span>MA20: <span class="text-blue-400">1.5876</span></span>
+          </div>
+        </div>
+
+        <!-- 收益率时间轴 -->
+        <div class="flex justify-between text-sm border-b border-gray-800 pb-3">
+          <button onclick="showPeriodReturn('1d')" class="text-center hover:bg-gray-800 px-3 py-1 rounded transition-colors">
+            <div class="text-gray-500 text-xs">今日</div>
+            <div class="down">-7.31%</div>
+          </button>
+          <button onclick="showPeriodReturn('7d')" class="text-center hover:bg-gray-800 px-3 py-1 rounded transition-colors">
+            <div class="text-gray-500 text-xs">7日</div>
+            <div class="down">-0.29%</div>
+          </button>
+          <button onclick="showPeriodReturn('30d')" class="text-center hover:bg-gray-800 px-3 py-1 rounded transition-colors">
+            <div class="text-gray-500 text-xs">30天</div>
+            <div class="up">+31.27%</div>
+          </button>
+          <button onclick="showPeriodReturn('90d')" class="text-center hover:bg-gray-800 px-3 py-1 rounded transition-colors">
+            <div class="text-gray-500 text-xs">90天</div>
+            <div class="up">+31.27%</div>
+          </button>
+          <button onclick="showPeriodReturn('1y')" class="text-center hover:bg-gray-800 px-3 py-1 rounded transition-colors">
+            <div class="text-gray-500 text-xs">1年</div>
+            <div class="up">+31.27%</div>
+          </button>
+        </div>
+
+        <!-- 深度图和最近成交 -->
+        <div class="grid grid-cols-2 gap-4">
+          
+          <!-- 订单簿 -->
+          <div class="bg-gray-900/30 rounded-lg border border-gray-800 p-3">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-medium text-sm">订单簿</span>
+              <div class="flex gap-1">
+                <button onclick="setDecimal(0)" class="text-xs px-2 py-1 rounded bg-gray-700">0.01</button>
+                <button onclick="setDecimal(1)" class="text-xs px-2 py-1 rounded hover:bg-gray-700">0.1</button>
+              </div>
+            </div>
+            
+            <!-- 表头 -->
+            <div class="grid grid-cols-3 text-xs text-gray-500 mb-2">
+              <div>买价(RTA)</div>
+              <div class="text-right">数量</div>
+              <div class="text-right">累计</div>
+            </div>
+            
+            <!-- 卖盘 (倒序显示) -->
+            <div class="space-y-0.5 mb-2">
+              <div class="grid grid-cols-3 text-xs order-row" onclick="setPrice('1.7500')">
+                <div class="down">1.7500</div>
+                <div class="text-right">1,234</div>
+                <div class="text-right text-gray-500">5,432</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs order-row" onclick="setPrice('1.7380')">
+                <div class="down">1.7380</div>
+                <div class="text-right">567</div>
+                <div class="text-right text-gray-500">4,198</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs order-row" onclick="setPrice('1.7350')">
+                <div class="down">1.7350</div>
+                <div class="text-right">890</div>
+                <div class="text-right text-gray-500">3,631</div>
+              </div>
+            </div>
+            
+            <!-- 当前价格 -->
+            <div class="py-2 text-center border-y border-gray-800">
+              <span class="text-lg font-bold up">1.4567</span>
+              <span class="text-xs up ml-2">↑ -5.43%</span>
+            </div>
+            
+            <!-- 买盘 -->
+            <div class="space-y-0.5 mt-2">
+              <div class="grid grid-cols-3 text-xs order-row" onclick="setPrice('1.4550')">
+                <div class="up">1.4550</div>
+                <div class="text-right">1,250</div>
+                <div class="text-right text-gray-500">1,250</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs order-row" onclick="setPrice('1.7310')">
+                <div class="up">1.7310</div>
+                <div class="text-right">3,680</div>
+                <div class="text-right text-gray-500">4,930</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs order-row" onclick="setPrice('1.7300')">
+                <div class="up">1.7300</div>
+                <div class="text-right">2,150</div>
+                <div class="text-right text-gray-500">7,080</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 最近成交 -->
+          <div class="bg-gray-900/30 rounded-lg border border-gray-800 p-3">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-medium text-sm">最近成交</span>
+              <a href="trades.html" class="text-xs text-indigo-400 hover:underline">查看全部</a>
+            </div>
+            
+            <!-- 表头 -->
+            <div class="grid grid-cols-3 text-xs text-gray-500 mb-2">
+              <div>时间</div>
+              <div class="text-right">价格</div>
+              <div class="text-right">数量</div>
+            </div>
+            
+            <div class="space-y-1">
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:32:18</div>
+                <div class="text-right up">1.7335</div>
+                <div class="text-right">500</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:31:45</div>
+                <div class="text-right down">1.7330</div>
+                <div class="text-right">1,200</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:31:12</div>
+                <div class="text-right up">1.7338</div>
+                <div class="text-right">800</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:30:38</div>
+                <div class="text-right up">1.7332</div>
+                <div class="text-right">2,500</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:29:55</div>
+                <div class="text-right down">1.7328</div>
+                <div class="text-right">1,000</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:29:22</div>
+                <div class="text-right up">1.7330</div>
+                <div class="text-right">1,500</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:28:48</div>
+                <div class="text-right down">1.7325</div>
+                <div class="text-right">3,200</div>
+              </div>
+              <div class="grid grid-cols-3 text-xs">
+                <div class="text-gray-500">14:28:15</div>
+                <div class="text-right up">1.7328</div>
+                <div class="text-right">900</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 右侧：交易面板 -->
+      <div class="lg:col-span-1">
+        <div class="bg-gray-900/30 rounded-lg border border-gray-800 p-4 sticky top-16">
+          
+          <!-- 买入/卖出切换 -->
+          <div class="flex mb-4 bg-gray-800 rounded-lg p-1">
+            <button id="buyTab" onclick="switchSide('buy')" class="flex-1 py-2 rounded-md btn-buy font-medium text-sm transition-all">买入</button>
+            <button id="sellTab" onclick="switchSide('sell')" class="flex-1 py-2 rounded-md text-gray-400 font-medium text-sm hover:text-white transition-all">卖出</button>
+          </div>
+
+          <!-- 订单类型 -->
+          <div class="relative mb-4">
+            <div class="flex items-center gap-2 mb-2">
+              <button onclick="toggleOrderTypeMenu()" id="orderTypeBtn" class="flex-1 flex items-center justify-between p-3 rounded-lg bg-gray-800 border border-gray-700 hover:border-gray-600 transition-colors">
+                <span id="orderTypeText">限价单</span>
+                <svg id="orderTypeArrow" class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </button>
+              <a href="order-types.html" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-800 border border-gray-700 hover:border-indigo-500 hover:bg-indigo-600/20 transition-colors" title="订单类型说明">
+                <svg class="w-5 h-5 text-gray-400 hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </a>
+            </div>
+            
+            <div id="orderTypeMenu" class="hidden absolute top-[calc(100%-8px)] left-0 w-[calc(100%-56px)] bg-gray-800 border border-gray-700 rounded-lg overflow-hidden z-50 shadow-xl">
+              <button onclick="selectOrderType('限价单')" class="w-full px-4 py-3 text-left text-sm hover:bg-gray-700 transition-colors border-b border-gray-700/50">限价单</button>
+              <button onclick="selectOrderType('市价单')" class="w-full px-4 py-3 text-left text-sm hover:bg-gray-700 transition-colors border-b border-gray-700/50">市价单</button>
+              <button onclick="selectOrderType('限价止盈止损')" class="w-full px-4 py-3 text-left text-sm hover:bg-gray-700 transition-colors border-b border-gray-700/50">限价止盈止损</button>
+              <button onclick="selectOrderType('市价止盈止损')" class="w-full px-4 py-3 text-left text-sm hover:bg-gray-700 transition-colors">市价止盈止损</button>
+            </div>
+          </div>
+
+          <!-- 价格输入 -->
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-gray-400 mb-2">
+              <span id="priceLabel">价格</span>
+              <span class="text-gray-500">≈ $1.73</span>
+            </div>
+            <div class="flex items-center bg-gray-800 rounded-lg border border-gray-700 focus-within:border-indigo-500 transition-colors">
+              <button onclick="adjustPrice(-0.01)" class="w-10 h-10 text-xl text-gray-400 hover:text-white">−</button>
+              <input type="number" id="priceInput" value="1.4567" step="0.0001" class="flex-1 bg-transparent text-center py-2 font-mono">
+              <button onclick="adjustPrice(0.01)" class="w-10 h-10 text-xl text-gray-400 hover:text-white">+</button>
+            </div>
+            <div class="flex justify-between mt-1 text-xs">
+              <button onclick="setPrice('1.4550')" class="text-gray-500 hover:text-indigo-400">买一 1.4550</button>
+              <button onclick="setPrice('1.7500')" class="text-gray-500 hover:text-indigo-400">卖一 1.7500</button>
+            </div>
+          </div>
+
+          <!-- 数量输入 -->
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-gray-400 mb-2">
+              <span>数量</span>
+              <span class="text-gray-500">NFT</span>
+            </div>
+            <div class="flex items-center bg-gray-800 rounded-lg border border-gray-700 focus-within:border-indigo-500 transition-colors">
+              <button onclick="adjustQty(-100)" class="w-10 h-10 text-xl text-gray-400 hover:text-white">−</button>
+              <input type="number" id="qtyInput" placeholder="0" class="flex-1 bg-transparent text-center py-2 font-mono">
+              <button onclick="adjustQty(100)" class="w-10 h-10 text-xl text-gray-400 hover:text-white">+</button>
+            </div>
+          </div>
+
+          <!-- 快速选择比例 -->
+          <div class="grid grid-cols-4 gap-2 mb-4">
+            <button onclick="setPercent(25)" class="py-1.5 rounded bg-gray-800 text-xs hover:bg-gray-700 transition-colors">25%</button>
+            <button onclick="setPercent(50)" class="py-1.5 rounded bg-gray-800 text-xs hover:bg-gray-700 transition-colors">50%</button>
+            <button onclick="setPercent(75)" class="py-1.5 rounded bg-gray-800 text-xs hover:bg-gray-700 transition-colors">75%</button>
+            <button onclick="setPercent(100)" class="py-1.5 rounded bg-gray-800 text-xs hover:bg-gray-700 transition-colors">100%</button>
+          </div>
+
+          <!-- 预估金额 -->
+          <div class="mb-4 p-3 rounded-lg bg-gray-800/50 border border-gray-700">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-400">预估金额</span>
+              <span id="estimatedAmount">0.00 RTA</span>
+            </div>
+            <div class="flex justify-between text-xs text-gray-500">
+              <span>手续费(0.5%)</span>
+              <span id="feeAmount">0.00 RTA</span>
+            </div>
+          </div>
+
+          <!-- 账户信息 -->
+          <div class="space-y-2 mb-4 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-400">可用 RTA</span>
+              <span>988,435.69</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">可买 NFT</span>
+              <span>570,632</span>
+            </div>
+          </div>
+
+          <!-- 提交按钮 -->
+          <button id="submitBtn" onclick="submitOrder()" class="w-full py-3 rounded-lg btn-buy font-bold text-lg transition-all">
+            买入 000033
+          </button>
+
+          <!-- 当前委托快捷入口 -->
+          <div class="mt-4 pt-4 border-t border-gray-800">
+            <a href="orders.html" class="flex items-center justify-between text-sm text-gray-400 hover:text-white transition-colors">
+              <span>当前委托 (3)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 订单确认弹窗 -->
+  <div id="confirmModal" class="modal">
+    <div class="bg-gray-900 border border-gray-700 rounded-xl p-6 w-96">
+      <div class="text-center mb-4">
+        <div class="text-lg font-bold mb-1">确认订单</div>
+        <div class="text-sm text-gray-400">香港小神仙 000033</div>
+      </div>
+      
+      <div class="space-y-3 mb-6">
+        <div class="flex justify-between">
+          <span class="text-gray-400">方向</span>
+          <span id="confirmSide" class="up font-medium">买入</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">类型</span>
+          <span id="confirmType">限价单</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">价格</span>
+          <span id="confirmPrice">1.4567 RTA</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">数量</span>
+          <span id="confirmQty">0 NFT</span>
+        </div>
+        <div class="border-t border-gray-800 pt-3">
+          <div class="flex justify-between font-medium">
+            <span>总金额</span>
+            <span id="confirmTotal">0.00 RTA</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="flex-1 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors">取消</button>
+        <button onclick="confirmOrder()" id="confirmBtn" class="flex-1 py-2 rounded-lg btn-buy font-medium">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSide = 'buy';
+    let currentPrice = 1.4567;
+
+    // 显示 Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // 切换买卖方向
+    function switchSide(side) {
+      currentSide = side;
+      const buyTab = document.getElementById('buyTab');
+      const sellTab = document.getElementById('sellTab');
+      const submitBtn = document.getElementById('submitBtn');
+      const confirmSide = document.getElementById('confirmSide');
+      const confirmBtn = document.getElementById('confirmBtn');
+
+      if (side === 'buy') {
+        buyTab.className = 'flex-1 py-2 rounded-md btn-buy font-medium text-sm transition-all';
+        sellTab.className = 'flex-1 py-2 rounded-md text-gray-400 font-medium text-sm hover:text-white transition-all';
+        submitBtn.className = 'w-full py-3 rounded-lg btn-buy font-bold text-lg transition-all';
+        submitBtn.textContent = '买入 000033';
+        confirmSide.className = 'up font-medium';
+        confirmSide.textContent = '买入';
+        confirmBtn.className = 'flex-1 py-2 rounded-lg btn-buy font-medium';
+      } else {
+        sellTab.className = 'flex-1 py-2 rounded-md btn-sell font-medium text-sm transition-all';
+        buyTab.className = 'flex-1 py-2 rounded-md text-gray-400 font-medium text-sm hover:text-white transition-all';
+        submitBtn.className = 'w-full py-3 rounded-lg btn-sell font-bold text-lg transition-all';
+        submitBtn.textContent = '卖出 000033';
+        confirmSide.className = 'down font-medium';
+        confirmSide.textContent = '卖出';
+        confirmBtn.className = 'flex-1 py-2 rounded-lg btn-sell font-medium';
+      }
+      updateEstimated();
+    }
+
+    // 切换订单类型菜单
+    function toggleOrderTypeMenu() {
+      const menu = document.getElementById('orderTypeMenu');
+      const arrow = document.getElementById('orderTypeArrow');
+      menu.classList.toggle('hidden');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    // 选择订单类型
+    function selectOrderType(type) {
+      document.getElementById('orderTypeText').textContent = type;
+      document.getElementById('confirmType').textContent = type;
+      document.getElementById('orderTypeMenu').classList.add('hidden');
+      document.getElementById('orderTypeArrow').classList.remove('rotate-180');
+      
+      // 市价单隐藏价格调整
+      const priceInput = document.getElementById('priceInput');
+      if (type === '市价单') {
+        priceInput.value = '市价';
+        priceInput.disabled = true;
+      } else {
+        priceInput.value = currentPrice.toFixed(4);
+        priceInput.disabled = false;
+      }
+    }
+
+    // 调整价格
+    function adjustPrice(delta) {
+      const input = document.getElementById('priceInput');
+      if (input.disabled) return;
+      let val = parseFloat(input.value) || 0;
+      val = Math.max(0.0001, val + delta);
+      input.value = val.toFixed(4);
+      currentPrice = val;
+      updateEstimated();
+    }
+
+    // 调整数量
+    function adjustQty(delta) {
+      const input = document.getElementById('qtyInput');
+      let val = parseInt(input.value) || 0;
+      val = Math.max(0, val + delta);
+      input.value = val || '';
+      updateEstimated();
+    }
+
+    // 设置价格
+    function setPrice(price) {
+      const input = document.getElementById('priceInput');
+      if (input.disabled) return;
+      input.value = price;
+      currentPrice = parseFloat(price);
+      updateEstimated();
+      showToast(`价格已设置为 ${price}`);
+    }
+
+    // 设置百分比
+    function setPercent(percent) {
+      const input = document.getElementById('qtyInput');
+      const maxQty = currentSide === 'buy' ? 570632 : 2500;
+      const qty = Math.floor(maxQty * percent / 100);
+      input.value = qty;
+      updateEstimated();
+    }
+
+    // 更新预估金额
+    function updateEstimated() {
+      const qty = parseInt(document.getElementById('qtyInput').value) || 0;
+      const price = currentPrice;
+      const total = qty * price;
+      const fee = total * 0.001;
+      
+      document.getElementById('estimatedAmount').textContent = total.toFixed(2) + ' RTA';
+      document.getElementById('feeAmount').textContent = fee.toFixed(2) + ' RTA';
+    }
+
+    // 监听数量输入
+    document.getElementById('qtyInput').addEventListener('input', updateEstimated);
+
+    // 提交订单
+    function submitOrder() {
+      const qty = parseInt(document.getElementById('qtyInput').value) || 0;
+      if (qty <= 0) {
+        showToast('请输入数量');
+        return;
+      }
+      
+      document.getElementById('confirmPrice').textContent = document.getElementById('priceInput').value + ' RTA';
+      document.getElementById('confirmQty').textContent = qty + ' NFT';
+      document.getElementById('confirmTotal').textContent = document.getElementById('estimatedAmount').textContent;
+      
+      document.getElementById('confirmModal').classList.add('show');
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('show');
+    }
+
+    // 确认订单
+    function confirmOrder() {
+      closeModal();
+      showToast(currentSide === 'buy' ? '买入委托已提交' : '卖出委托已提交');
+      document.getElementById('qtyInput').value = '';
+      updateEstimated();
+    }
+
+    // 切换时间周期
+    function changeTimeframe(btn, timeframe) {
+      document.querySelectorAll('.time-selector button').forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white');
+        b.classList.add('text-gray-400');
+      });
+      btn.classList.remove('text-gray-400');
+      btn.classList.add('bg-indigo-600', 'text-white');
+      showToast(`切换到 ${timeframe} 周期`);
+    }
+
+    // 显示周期收益
+    function showPeriodReturn(period) {
+      showToast(`查看 ${period} 收益详情`);
+    }
+
+    // 设置小数位
+    function setDecimal(decimal) {
+      showToast(`价格精度: ${decimal === 0 ? '0.01' : '0.1'}`);
+    }
+
+    // 切换指标面板
+    function toggleIndicatorPanel() {
+      showToast('打开技术指标面板');
+    }
+
+    // 切换自选
+    function toggleFavorite() {
+      const btn = document.getElementById('favBtn');
+      const isFav = btn.classList.contains('border-yellow-500');
+      if (isFav) {
+        btn.classList.remove('border-yellow-500', 'text-yellow-400');
+        btn.classList.add('border-gray-700');
+        showToast('已取消自选');
+      } else {
+        btn.classList.add('border-yellow-500', 'text-yellow-400');
+        btn.classList.remove('border-gray-700');
+        showToast('已添加到自选');
+      }
+    }
+
+    // 名人选择下拉
+    document.getElementById('celebBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('celebMenu').classList.toggle('hidden');
+    });
+
+    // 点击外部关闭下拉菜单
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('orderTypeMenu');
+      const btn = document.getElementById('orderTypeBtn');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
+        document.getElementById('orderTypeArrow').classList.remove('rotate-180');
+      }
+      document.getElementById('celebMenu').classList.add('hidden');
+    });
+
+    // 初始化 K 线图
+    document.addEventListener('DOMContentLoaded', () => {
+      const chart = LightweightCharts.createChart(document.getElementById('chart'), {
+        width: document.getElementById('chart').clientWidth,
+        height: 384,
+        layout: {
+          background: { color: 'transparent' },
+          textColor: '#9ca3af',
+        },
+        grid: {
+          vertLines: { color: '#1f2937' },
+          horzLines: { color: '#1f2937' },
+        },
+        crosshair: {
+          mode: LightweightCharts.CrosshairMode.Normal,
+        },
+        rightPriceScale: {
+          borderColor: '#1f2937',
+        },
+        timeScale: {
+          borderColor: '#1f2937',
+        },
+      });
+
+      const candleSeries = chart.addCandlestickSeries({
+        upColor: '#10b981',
+        downColor: '#ef4444',
+        borderUpColor: '#10b981',
+        borderDownColor: '#ef4444',
+        wickUpColor: '#10b981',
+        wickDownColor: '#ef4444',
+      });
+
+      // 模拟数据
+      const data = [
+        { time: '2025-02-01', open: 1.50, high: 1.55, low: 1.48, close: 1.52 },
+        { time: '2025-02-02', open: 1.52, high: 1.58, low: 1.51, close: 1.56 },
+        { time: '2025-02-03', open: 1.56, high: 1.62, low: 1.54, close: 1.60 },
+        { time: '2025-02-04', open: 1.60, high: 1.68, low: 1.58, close: 1.65 },
+        { time: '2025-02-05', open: 1.65, high: 1.85, low: 1.52, close: 1.4567 },
+      ];
+      
+      candleSeries.setData(data);
+      chart.timeScale().fitContent();
+    });
+  </script>
+
+</body>
+</html>

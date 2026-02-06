@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交易 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0a0a0f; color: white; min-height: 100vh; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .up { color: #10b981; }
+    .down { color: #ef4444; }
+    .btn-buy { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .btn-sell { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+    .tab-active { border-bottom: 2px solid #6366f1; color: white; }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="preview.html" class="text-xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6 text-sm">
+          <a href="preview.html" class="text-gray-400 hover:text-white">首页</a>
+          <a href="data.html" class="text-gray-400 hover:text-white">数据</a>
+          <a href="marketplace.html" class="text-gray-400 hover:text-white">行情</a>
+          <a href="exchange.html" class="text-white font-medium">交易</a>
+          <a href="celebrities.html" class="text-gray-400 hover:text-white">商品</a>
+          <a href="assets.html" class="text-gray-400 hover:text-white">资产</a>
+        </div>
+        <button class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">连接钱包</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 py-6">
+
+    <!-- 页面标题 -->
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold">快速交易</h1>
+      <a href="marketplace.html" class="px-4 py-2 rounded-lg bg-indigo-600 text-sm">查看全部行情</a>
+    </div>
+
+    <!-- 搜索 -->
+    <div class="mb-8">
+      <div class="relative">
+        <input type="text" placeholder="输入名人名称或代码快速跳转交易..." 
+               class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-4 pl-12 text-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 自选列表 -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold">我的自选</h2>
+        <span class="text-sm text-gray-400">3 个资产</span>
+      </div>
+
+      <div class="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden">
+        
+        <div class="flex items-center px-4 py-3 border-b border-gray-800 text-sm text-gray-500">
+          <div class="flex-1">时碎卡</div>
+          <div class="w-24 text-right">最新价</div>
+          <div class="w-24 text-right">涨跌幅</div>
+          <div class="w-24 text-center">操作</div>
+        </div>
+
+        <a href="trade-kaminski.html" class="flex items-center px-4 py-4 border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors">
+          <div class="flex items-center gap-3 flex-1">
+            <div class="w-10 h-10 rounded-full overflow-hidden">
+              <img src="images/celebrities/kaminski.png" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="font-medium">卡明斯基</span>
+              <div class="text-xs text-gray-500">000063</div>
+            </div>
+          </div>
+          <div class="w-24 text-right font-medium">1.7333</div>
+          <div class="w-24 text-right up">+15.23%</div>
+          <div class="w-24 text-center">
+            <span class="px-3 py-1 rounded bg-indigo-600 text-xs">去交易</span>
+          </div>
+        </a>
+
+        <a href="trade-caijie.html" class="flex items-center px-4 py-4 border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors">
+          <div class="flex items-center gap-3 flex-1">
+            <div class="w-10 h-10 rounded-full overflow-hidden">
+              <img src="images/celebrities/caijie.jpg" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="font-medium">财姐水晶</div>
+              <div class="text-xs text-gray-500">000096</div>
+            </div>
+          </div>
+          <div class="w-24 text-right font-medium">1.3333</div>
+          <div class="w-24 text-right up">+26.06%</div>
+          <div class="w-24 text-center">
+            <span class="px-3 py-1 rounded bg-indigo-600 text-xs">去交易</span>
+          </div>
+        </a>
+
+        <a href="trade-xiaoai.html" class="flex items-center px-4 py-4 hover:bg-gray-800/30 transition-colors">
+          <div class="flex items-center gap-3 flex-1">
+            <div class="w-10 h-10 rounded-full overflow-hidden">
+              <img src="images/celebrities/xiaoai.jpg" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="font-medium">小艾大叔</div>
+              <div class="text-xs text-gray-500">000055</div>
+            </div>
+          </div>
+          <div class="w-24 text-right font-medium">2.1667</div>
+          <div class="w-24 text-right up">+25.75%</div>
+          <div class="w-24 text-center">
+            <span class="px-3 py-1 rounded bg-indigo-600 text-xs">去交易</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- 最近交易 -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold">最近交易</h2>
+        <a href="#" class="text-sm text-indigo-400">查看全部 →</a>
+      </div>
+
+      <div class="bg-gray-900/30 rounded-2xl border border-gray-800 p-4">
+        <div class="space-y-4">
+          
+          <div class="flex items-center justify-between py-2 border-b border-gray-800">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+                <span class="text-green-400 text-xs">买</span>
+              </div>
+              <div>
+                <div class="font-medium">买入 卡明斯基</div>
+                <div class="text-xs text-gray-500">2025-02-05 14:32:18</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium">+500 NFT</div>
+              <div class="text-xs text-gray-500">866.65 RTA</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-2 border-b border-gray-800">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
+                <span class="text-red-400 text-xs">卖</span>
+              </div>
+              <div>
+                <div class="font-medium">卖出 财姐水晶</div>
+                <div class="text-xs text-gray-500">2025-02-05 13:15:42</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium">-200 NFT</div>
+              <div class="text-xs text-gray-500">266.66 RTA</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-2">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+                <span class="text-green-400 text-xs">买</span>
+              </div>
+              <div>
+                <div class="font-medium">买入 香港小神仙</div>
+                <div class="text-xs text-gray-500">2025-02-05 11:08:33</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium">+1000 NFT</div>
+              <div class="text-xs text-gray-500">1500.00 RTA</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="grid grid-cols-2 gap-4">
+      <a href="marketplace.html" class="p-6 rounded-xl bg-gradient-to-r from-indigo-600/20 to-purple-600/20 border border-indigo-500/30 text-center hover:border-indigo-500/50 transition-colors">
+        <div class="text-2xl mb-2">📊</div>
+        <div class="font-bold">行情中心</div>
+        <div class="text-sm text-gray-400 mt-1">查看全部时碎卡行情</div>
+      </a>
+
+      <a href="assets.html" class="p-6 rounded-xl bg-gradient-to-r from-green-600/20 to-emerald-600/20 border border-green-500/30 text-center hover:border-green-500/50 transition-colors">
+        <div class="text-2xl mb-2">💼</div>
+        <div class="font-bold">资产管理</div>
+        <div class="text-sm text-gray-400 mt-1">查看持仓和收益</div>
+      </a>
+    </div>
+
+  </div>
+
+  <footer class="py-8 border-t border-gray-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">© 2025 点时成金科技集团. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

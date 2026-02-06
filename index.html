@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>点时成金 - Real Time Asset | 名人时间资产NFT平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #0a0a0f, #14141f);
+      color: white;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glow {
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+    }
+    .animate-pulse-slow {
+      animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s"></div>
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-8">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-sm text-indigo-300">全球首个名人时间资产NFT交易平台</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight gradient-text whitespace-nowrap">
+        洞见碎时 智点成金
+      </h1>
+
+      <p class="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto mb-4">
+        WHERE MOMENTS BECOME ASSETS
+      </p>
+      
+      <p class="text-lg text-gray-400 max-w-3xl mx-auto mb-12">
+        将全球名人的碎片时间转化为可交易、可传承的数字价值资产
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <a href="marketplace.html" class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl font-semibold text-lg hover:opacity-90 transition-all glow text-center">
+          探索NFT市场
+        </a>
+        <a href="rta-ecosystem.html" class="px-8 py-4 border border-indigo-500/30 rounded-xl font-semibold text-lg hover:bg-indigo-500/10 transition-all text-center">
+          了解RTA
+        </a>
+      </div>
+
+      <!-- App 下载按钮 -->
+      <div class="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
+        <!-- iOS 下载 -->
+        <a href="https://apps.apple.com/app/id123456789" target="_blank" class="group p-6 rounded-2xl border border-indigo-500/20 bg-black/40 text-center hover:border-indigo-500/50 hover:bg-black/60 transition-all">
+          <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-white flex items-center justify-center group-hover:scale-110 transition-transform">
+            <!-- Apple 图标 -->
+            <svg class="w-12 h-12 text-black" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+          </div>
+          <div class="text-lg font-bold mb-1">App Store</div>
+          <div class="text-sm text-gray-400">iOS 下载</div>
+          <div class="text-xs text-indigo-400 mt-2 group-hover:text-indigo-300">点击跳转下载 →</div>
+        </a>
+        <!-- Android 下载 -->
+        <a href="https://play.google.com/store/apps/details?id=com.rta.app" target="_blank" class="group p-6 rounded-2xl border border-indigo-500/20 bg-black/40 text-center hover:border-indigo-500/50 hover:bg-black/60 transition-all">
+          <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-white flex items-center justify-center group-hover:scale-110 transition-transform">
+            <!-- Android 机器人图标 -->
+            <svg class="w-12 h-12 text-black" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1526-.5676.416.416 0 00-.5676.1526l-2.0225 3.503c-1.4655-.641-3.1049-.9955-4.8237-.9955-1.7211 0-3.3601.3545-4.8256.9955l-2.0221-3.503a.416.416 0 00-.5676-.1526.416.416 0 00-.1526.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589.3432 18.6617h23.3136c0-4.0028-2.3457-7.475-5.7715-9.3403"/>
+            </svg>
+          </div>
+          <div class="text-lg font-bold mb-1">Google Play</div>
+          <div class="text-sm text-gray-400">Android 下载</div>
+          <div class="text-xs text-indigo-400 mt-2 group-hover:text-indigo-300">点击跳转下载 →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-indigo-400 font-medium">业务板块</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mt-4 mb-6">科技赋能时间资产流动性</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 时间资产 -->
+        <a href="marketplace.html" class="relative group">
+          <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/10 to-purple-600/10 rounded-2xl blur-xl group-hover:blur-2xl transition-all"></div>
+          <div class="relative p-8 rounded-2xl border border-indigo-500/20 bg-black/40 backdrop-blur-sm card-hover">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div class="text-sm text-indigo-400 mb-2">Time NFT</div>
+            <h3 class="text-2xl font-bold mb-4">时间资产</h3>
+            <p class="text-gray-400 mb-6">名人时间资产的NFT发行与交易。<br>碎片化投资、二级市场自由交易。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-sm rounded-full bg-indigo-500/10 text-indigo-300">NFT发行</span>
+              <span class="px-3 py-1 text-sm rounded-full bg-indigo-500/10 text-indigo-300">自由交易</span>
+              <span class="px-3 py-1 text-sm rounded-full bg-indigo-500/10 text-indigo-300">碎片化投资</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 星语心愿 -->
+        <div class="relative group">
+          <div class="absolute inset-0 bg-gradient-to-br from-pink-600/10 to-purple-600/10 rounded-2xl blur-xl group-hover:blur-2xl transition-all"></div>
+          <div class="relative p-8 rounded-2xl border border-pink-500/20 bg-black/40 backdrop-blur-sm card-hover">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-600 to-purple-600 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </div>
+            <div class="text-sm text-pink-400 mb-2">Star Wish</div>
+            <h3 class="text-2xl font-bold mb-4">星语心愿</h3>
+            <p class="text-gray-400 mb-6">基于区块链的心愿众筹网络。<br>人人可发起，人人可支持。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-sm rounded-full bg-pink-500/10 text-pink-300">心愿众筹</span>
+              <span class="px-3 py-1 text-sm rounded-full bg-pink-500/10 text-pink-300">NFT纪念</span>
+              <span class="px-3 py-1 text-sm rounded-full bg-pink-500/10 text-pink-300">梦想信用</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 共识预测 -->
+        <div class="relative group">
+          <div class="absolute inset-0 bg-gradient-to-br from-yellow-600/10 to-orange-600/10 rounded-2xl blur-xl group-hover:blur-2xl transition-all"></div>
+          <div class="relative p-8 rounded-2xl border border-yellow-500/20 bg-black/40 backdrop-blur-sm card-hover">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-600 to-orange-600 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+            </div>
+            <div class="text-sm text-yellow-400 mb-2">Consensus Prediction</div>
+            <h3 class="text-2xl font-bold mb-4">共识预测</h3>
+            <p class="text-gray-400 mb-6">基于Pari-mutuel彩池制的预测市场。<br>预测名人NFT发行成功，获得双重奖励。</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-sm rounded-full bg-yellow-500/10 text-yellow-300">低门槛参与</span>
+              <span class="px-3 py-1 text-sm rounded-full bg-yellow-500/10 text-yellow-300">价值发现</span>
+              <span class="px-3 py-1 text-sm rounded-full bg-yellow-500/10 text-yellow-300">RTA奖励</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Celebrities -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-indigo-900/5 to-transparent">
+    <div class="max-w-7xl mx-auto">
+      <!-- 标题 -->
+      <div class="text-center mb-12">
+        <h2 class="text-4xl sm:text-5xl font-bold text-yellow-400">名人矩阵</h2>
+      </div>
+
+      <!-- 分类图标 -->
+      <div class="flex justify-center gap-8 sm:gap-12 mb-16 overflow-x-auto pb-4">
+        <button class="flex flex-col items-center gap-2 opacity-100 scale-110">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-3xl">🏆</div>
+          <span class="text-sm text-gray-300">体育</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 opacity-50 hover:opacity-80 transition-all">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-3xl">🎭</div>
+          <span class="text-sm text-gray-300">娱乐</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 opacity-50 hover:opacity-80 transition-all">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-3xl">📚</div>
+          <span class="text-sm text-gray-300">人文</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 opacity-50 hover:opacity-80 transition-all">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-3xl">⚛️</div>
+          <span class="text-sm text-gray-300">科技</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 opacity-50 hover:opacity-80 transition-all">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-3xl">💼</div>
+          <span class="text-sm text-gray-300">商业</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 opacity-50 hover:opacity-80 transition-all">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-3xl">⭐</div>
+          <span class="text-sm text-gray-300">达人</span>
+        </button>
+      </div>
+
+      <!-- 名人卡片轮播 -->
+      <div class="relative" id="celebrity-carousel">
+        <!-- 左箭头 -->
+        <button onclick="prevSlide()" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-indigo-600/80 flex items-center justify-center hover:bg-indigo-500 transition-colors shadow-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+
+        <!-- 右箭头 -->
+        <button onclick="nextSlide()" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-indigo-600/80 flex items-center justify-center hover:bg-indigo-500 transition-colors shadow-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+
+        <!-- 卡片容器 -->
+        <div class="px-16 overflow-hidden">
+          <div class="flex transition-transform duration-500 ease-in-out" id="carousel-track" style="transform: translateX(0);">
+            
+            <!-- 复制最后2个到前面（实现无缝循环） -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-xiaoshenxian.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/xiaoshenxian.png" alt="香港小神仙" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">香港小神仙</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000033</span>
+                  </div>
+                  <div class="flex justify-end gap-1 mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-xs">人文</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-xs">达人</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">香港文化推广者 · 风水命理专家</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">香港文化导览、传统命理咨询</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-xiaoai.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/xiaoai.jpg" alt="小艾大叔" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">小艾大叔</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000055</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-xs">达人</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">房产领域头部KOL · 城市观察者</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">房产咨询、城市发展分析</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- 正常顺序的7个 -->
+            <!-- Card 1: 卡明斯基 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-kaminski.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/kaminski.png" alt="卡明斯基" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">Traugott Kaminski</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000063</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">商业</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">"中国游艇教父" · 亚洲顶级游艇专家</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">游艇咨询、高端生活方式体验</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 2: 财姐水晶 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-caijie.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/caijie.jpg" alt="财姐水晶" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">财姐水晶</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000096</span>
+                  </div>
+                  <div class="flex justify-end gap-1 mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">商业</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-xs">达人</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">金融投资领域深耕者 · 垂直财经博主</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">金融投资、财经政策解读</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 3: 陈利人 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-chenliren.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/chenliren.jpg" alt="陈利人" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">陈利人</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000058</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-xs">科技</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">科技创业者 · 投资人 · 智库科学家</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">科技趋势解读、创业投资指导</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 4: 杨舟 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-yangzhou.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/yangzhou.jpg" alt="杨舟" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">杨舟</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000166</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-xs">人文</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">环球旅行家 · 文化观察者</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">旅行分享、跨文化交流</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 5: 孔建国 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-kongjianguo.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/kongjianguo.jpg" alt="孔建国" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">孔建国</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000168</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">商业</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">企业家 · 商业领袖</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">企业管理咨询、商业战略指导</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 6: 小艾大叔 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-xiaoai.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/xiaoai.jpg" alt="小艾大叔" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">小艾大叔</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000055</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-xs">达人</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">房产领域头部KOL · 城市观察者</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">房产咨询、城市发展分析</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 7: 香港小神仙 -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-xiaoshenxian.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/xiaoshenxian.png" alt="香港小神仙" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">香港小神仙</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000033</span>
+                  </div>
+                  <div class="flex justify-end gap-1 mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-xs">人文</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-xs">达人</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">香港文化推广者 · 风水命理专家</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">香港文化导览、传统命理咨询</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- 复制前2个到后面（实现无缝循环） -->
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-kaminski.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/kaminski.png" alt="卡明斯基" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">Traugott Kaminski</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000063</span>
+                  </div>
+                  <div class="flex justify-end mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">商业</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">"中国游艇教父" · 亚洲顶级游艇专家</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">游艇咨询、高端生活方式体验</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="w-full md:w-1/3 flex-shrink-0 px-3">
+              <a href="celebrity-caijie.html" class="rounded-2xl overflow-hidden bg-gradient-to-b from-gray-800/50 to-gray-900/50 border border-gray-700/50 hover:border-indigo-500/30 transition-colors block h-full">
+                <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+                  <img src="images/celebrities/caijie.jpg" alt="财姐水晶" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-lg font-bold">财姐水晶</h3>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 text-xs font-mono">000096</span>
+                  </div>
+                  <div class="flex justify-end gap-1 mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">商业</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 text-xs">达人</span>
+                  </div>
+                  <p class="text-sm text-gray-400 mb-3">金融投资领域深耕者 · 垂直财经博主</p>
+                  <div class="pt-4 border-t border-gray-700/50">
+                    <div class="text-xs text-gray-500 mb-1">时间资产</div>
+                    <div class="text-sm text-gray-300">金融投资、财经政策解读</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 指示器 -->
+        <div class="flex justify-center gap-2 mt-8">
+          <button onclick="goToSlide(0)" class="w-3 h-3 rounded-full bg-indigo-500 indicator" data-index="0"></button>
+          <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="1"></button>
+          <button onclick="goToSlide(2)" class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="2"></button>
+          <button onclick="goToSlide(3)" class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="3"></button>
+          <button onclick="goToSlide(4)" class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="4"></button>
+          <button onclick="goToSlide(5)" class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="5"></button>
+          <button onclick="goToSlide(6)" class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="6"></button>
+        </div>
+
+        <script>
+          let currentSlide = 0;
+          const totalSlides = 7;
+          
+          function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            const slideWidth = 33.333;
+            track.style.transform = `translateX(-${(currentSlide + 2) * slideWidth}%)`;
+            
+            // 更新指示器
+            document.querySelectorAll('.indicator').forEach((ind, idx) => {
+              if (idx === currentSlide) {
+                ind.classList.remove('bg-gray-600');
+                ind.classList.add('bg-indigo-500');
+              } else {
+                ind.classList.remove('bg-indigo-500');
+                ind.classList.add('bg-gray-600');
+              }
+            });
+          }
+          
+          function nextSlide() {
+            currentSlide++;
+            if (currentSlide >= totalSlides) {
+              currentSlide = 0;
+              // 瞬间跳回开头
+              const track = document.getElementById('carousel-track');
+              track.style.transition = 'none';
+              track.style.transform = `translateX(-${2 * 33.333}%)`;
+              setTimeout(() => {
+                track.style.transition = 'transform 0.5s ease-in-out';
+                updateCarousel();
+              }, 50);
+              return;
+            }
+            updateCarousel();
+          }
+          
+          function prevSlide() {
+            currentSlide--;
+            if (currentSlide < 0) {
+              currentSlide = totalSlides - 1;
+              // 瞬间跳到末尾
+              const track = document.getElementById('carousel-track');
+              track.style.transition = 'none';
+              track.style.transform = `translateX(-${(totalSlides + 1) * 33.333}%)`;
+              setTimeout(() => {
+                track.style.transition = 'transform 0.5s ease-in-out';
+                updateCarousel();
+              }, 50);
+              return;
+            }
+            updateCarousel();
+          }
+          
+          function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+          }
+          
+          // 自动轮播已关闭 - 由用户手动控制
+          // setInterval(() => {
+          //   nextSlide();
+          // }, 5000);
+          
+          // 鼠标拖拽和触摸滑动功能
+          const carousel = document.getElementById('celebrity-carousel');
+          const track = document.getElementById('carousel-track');
+          let isDragging = false;
+          let startX = 0;
+          
+          // 鼠标事件
+          carousel.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.pageX;
+            track.style.cursor = 'grabbing';
+          });
+          
+          carousel.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+          });
+          
+          carousel.addEventListener('mouseup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.cursor = 'grab';
+            const diff = e.pageX - startX;
+            if (Math.abs(diff) > 50) {
+              if (diff > 0) {
+                prevSlide();
+              } else {
+                nextSlide();
+              }
+            }
+          });
+          
+          carousel.addEventListener('mouseleave', () => {
+            if (isDragging) {
+              isDragging = false;
+              track.style.cursor = 'grab';
+            }
+          });
+          
+          // 触摸事件（移动端双指滑动）
+          carousel.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].pageX;
+          }, { passive: true });
+          
+          carousel.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const diff = e.changedTouches[0].pageX - startX;
+            if (Math.abs(diff) > 50) {
+              if (diff > 0) {
+                prevSlide();
+              } else {
+                nextSlide();
+              }
+            }
+          }, { passive: true });
+          
+          // 触控板双指滑动（wheel事件）
+          let wheelTimeout;
+          carousel.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+              if (e.deltaX > 50) {
+                nextSlide();
+              } else if (e.deltaX < -50) {
+                prevSlide();
+              }
+            }, 50);
+          }, { passive: false });
+          
+          // 设置鼠标样式
+          track.style.cursor = 'grab';
+          
+          // 初始化位置
+          document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${2 * 33.333}%)`;
+          });
+        </script>
+      </div>
+
+      <!-- 探索更多按钮 -->
+      <div class="text-center mt-12">
+        <a href="celebrities.html" class="inline-block px-12 py-3 rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-800/50 transition-colors">
+          探索更多
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (移到最后) -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-indigo-900/10 to-transparent">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-indigo-400 font-medium">关于我们</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mt-4 mb-6">点时成金科技集团</h2>
+        <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+          致力于全球名人时间资产的开发及管理，聚焦碎片化时间价值转化。
+          我们凭借WEB3、高拟真AI和元宇宙等前沿技术，将全球名人及大咖的碎片时间与个人IP
+          转化为标准化、可交易、可传承的数字价值资产。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl border border-indigo-500/20 bg-black/40">
+          <div class="text-indigo-400 font-semibold mb-2">01</div>
+          <h3 class="font-bold mb-2">科技赋能</h3>
+          <p class="text-sm text-gray-400">WEB3、高拟真AI和元宇宙前沿技术</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-indigo-500/20 bg-black/40">
+          <div class="text-indigo-400 font-semibold mb-2">02</div>
+          <h3 class="font-bold mb-2">名人运营</h3>
+          <p class="text-sm text-gray-400">名人碎片时间资产运营为核心</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-indigo-500/20 bg-black/40">
+          <div class="text-indigo-400 font-semibold mb-2">03</div>
+          <h3 class="font-bold mb-2">数智体验</h3>
+          <p class="text-sm text-gray-400">数智化提升文娱体验维度</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-indigo-500/20 bg-black/40">
+          <div class="text-indigo-400 font-semibold mb-2">04</div>
+          <h3 class="font-bold mb-2">价值转化</h3>
+          <p class="text-sm text-gray-400">成为数字经济时代的时空价值转化者</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 px-4 sm:px-6 lg:px-8 border-t border-indigo-500/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div class="md:col-span-2">
+          <div class="text-2xl font-bold gradient-text mb-4">点时成金</div>
+          <div class="text-sm text-gray-500 mb-4">Time Redeem Technology Group</div>
+          <p class="text-gray-400 mb-6 max-w-md">
+            全球首个名人时间资产NFT发行与交易平台。
+            重构"人-时-价值"关系链，成为数字经济时代的时空价值转化者。
+          </p>
+        </div>
+
+        <div>
+          <div class="font-semibold mb-4">业务板块</div>
+          <div class="space-y-3 text-gray-400">
+            <div>点时资产</div>
+            <div>点时智能</div>
+            <div>点时互娱</div>
+            <div>点时公益</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-semibold mb-4">资源</div>
+          <div class="space-y-3 text-gray-400">
+            <div>RTA白皮书</div>
+            <div>帮助中心</div>
+            <div>API文档</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+        © 2025 点时成金科技集团. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

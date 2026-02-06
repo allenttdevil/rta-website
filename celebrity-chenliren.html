@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈利人 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to bottom, #0a0a0f, #14141f); color: white; min-height: 100vh; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tab-active { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    .avatar-container { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+    .avatar-container img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  </style>
+</head>
+<body>
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="preview.html" class="text-2xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-6 text-gray-400">
+            <a href="marketplace.html" class="hover:text-white transition-colors">市场</a>
+            <a href="celebrities.html" class="text-white">名人</a>
+            <a href="#" class="hover:text-white transition-colors">收藏</a>
+          </div>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">连接钱包</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/3">
+          <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+            <div class="avatar-container"><img src="images/celebrities/chenliren.jpg" alt="陈利人"></div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-sm">⚛️ 科技</span>
+            <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-sm">💼 商业</span>
+          </div>
+        </div>
+        <div class="lg:w-2/3">
+          <h1 class="text-4xl font-bold mb-2">陈利人</h1>
+          <p class="text-xl text-gray-400 mb-4">科技创业者 · 投资人 · 智库科学家</p>
+          <p class="text-gray-400 mb-6">1970年1月出生，本科与硕士均就读于清华大学计算机科学与技术专业，后留学美国卡内基梅隆大学获得计算机科学硕士学位。现任中国证监会科技监管专家咨询委员会委员、乌镇智库首席科学家，是一位成功的连续创业者。</p>
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">TR-VAP</div>
+              <div class="text-xl font-bold gradient-text">$5,500/h</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">时碎卡总量</div>
+              <div class="text-xl font-bold gradient-text">224,640</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">首次发行量</div>
+              <div class="text-xl font-bold gradient-text">22,464</div>
+            </div>
+          </div>
+          
+          <!-- 交易按钮 -->
+          <a href="trade-chenliren.html" class="inline-block w-full sm:w-auto px-8 py-3 mb-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium text-center hover:opacity-90 transition-opacity">
+            立即交易
+          </a>
+          
+          <div class="flex gap-2 border-b border-gray-800 pb-4">
+            <button class="px-4 py-2 rounded-full tab-active text-sm font-medium">简介</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">商品(3)</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">资讯</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">发行数据</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">动态</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">名人简介</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">陈利人，1970年1月出生，本科与硕士均就读于清华大学，获得计算机科学与技术硕士学位；后留学美国，就读于卡内基梅隆大学，并获得计算机科学硕士学位。</p>
+            <p class="text-gray-400 leading-relaxed mb-4">现任中国证监会科技监管专家咨询委员会委员、乌镇智库首席科学家、投资人，是一位成功的连续创业者。先后以CTO身份联合创办了Hubat、社会化搜索产品云云网（后被新浪收购）、大数据和智能餐饮SaaS公司屏芯科技（被美团收购）、人工智能和区块链公司数知科技等公司。</p>
+            <p class="text-gray-400 leading-relaxed">其间，他还先后历任Vivisimo公司（被IBM收购）工程总监、谷歌（美国）技术负责人和高级工程师、盘古搜索CTO以及奇虎360移动搜索负责人等。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">主要成就</h2>
+            <div class="space-y-4">
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2000年4月</div><div><div class="font-medium">联合创办Hubat公司</div><p class="text-sm text-gray-400">以联合创始人兼CTO身份创办Hubat公司，主导研发全网搜索引擎</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2002年</div><div><div class="font-medium">主导Vivisimo核心产品研发</div><p class="text-sm text-gray-400">研发的企业知识管理产品成为公司核心资产，助力2011年IBM以1亿美元完成收购</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2012年12月</div><div><div class="font-medium">加盟盘古搜索任CTO</div><p class="text-sm text-gray-400">担任CTO期间，完成盘古搜索底层技术架构搭建与基础搜索能力突破，为国家级搜索引擎发展奠定技术基础</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2016年1月</div><div><div class="font-medium">担任乌镇智库首席科学家</div><p class="text-sm text-gray-400">加入乌镇智库，担任首席科学家，专注互联网大数据研究与咨询服务</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2018年10月</div><div><div class="font-medium">引领数知科技AI与大数据研发</div><p class="text-sm text-gray-400">主导数知科技AI与大数据研究院工作，推动人工智能技术在金融、医疗等多领域的落地应用</p></div></div>
+              <div class="flex gap-4"><div class="w-24 text-sm text-gray-500">2022年2月</div><div><div class="font-medium">加盟尚道控股任首席科学家</div><p class="text-sm text-gray-400">与尚道控股达成合作，担任首席科学家，负责科技成果转化与产业投融资工作</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">发行数据</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between"><span class="text-gray-400">TR-VAP</span><span class="font-medium">$5,500/h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">年度小时</span><span class="font-medium">48h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时间资产</span><span class="font-medium">$264,000</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">基础估值</span><span class="font-medium">$343,200</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">最终估值</span><span class="font-medium gradient-text">$411,840</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡总量</span><span class="font-medium">224,640</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">首次发行量</span><span class="font-medium">22,464 (10%)</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡单价</span><span class="font-medium">$1.83</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">时间资产商品</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-xs">线上</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">聊天</span></div>
+          <h3 class="text-lg font-bold mb-2">「战略问诊」1小时连麦指导</h3>
+          <p class="text-sm text-gray-400 mb-4">在关键的职业节点，一次精准的指导胜过无数次的独自摸索。为您开启与连续创业者、投资人陈利人先生的一对一连麦通道。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>60min/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>24次/年</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">活动</span></div>
+          <h3 class="text-lg font-bold mb-2">「思想奇点」线下圆桌会议</h3>
+          <p class="text-sm text-gray-400 mb-4">与先行者深度对话，突破认知边界。这是一场由连续创业者、投资人陈利人先生主持的线下思想闭门会。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>180min/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>8次/年</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-xs">实物</span><span class="px-2 py-1 rounded bg-gray-700 text-xs">书籍</span></div>
+          <h3 class="text-lg font-bold mb-2">「思想印记」亲笔签名书籍</h3>
+          <p class="text-sm text-gray-400 mb-4">限量50册，智慧与匠心的永恒凝结。陈利人先生亲自挑选并签名认证的限量收藏级书籍。</p>
+          <div class="space-y-2 mb-4"><div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>限量50册</span></div></div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">最新资讯</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg></div>
+          <div class="flex-1">
+            <h3 class="font-bold mb-2">独到科技创始人兼CEO张文浩与技术总顾问陈利人受邀出席清华校企OPEN DAY</h3>
+            <p class="text-gray-400 text-sm mb-3">围绕"AI创业"与"技术人的职业选择"展开分享。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500"><span>独到科技Doodod公众号</span><span>2025年6月</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">名人动态</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">💡</span></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2"><span class="font-bold">陈利人</span><span class="text-gray-500 text-sm">刚刚入驻</span></div>
+            <p class="text-gray-300 mb-4">很高兴加入点时成金平台！从技术专家到连续创业者，从谷歌到360，再到创办多家公司被收购，这一路走来积累了不少经验与教训。期待在这里与更多创业者、技术人交流，分享关于技术趋势、创业决策、职业发展的思考。欢迎预约我的「战略问诊」！</p>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg><span>1,892</span></button>
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg><span>567</span></button>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700/50">
+              <div class="flex gap-3 mb-4"><div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">👤</div><div class="flex-1"><input type="text" placeholder="写下你的评论..." class="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm focus:outline-none focus:border-indigo-500"></div></div>
+              <div class="space-y-4">
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-xs">T</div><div><div class="flex items-center gap-2"><span class="font-medium text-sm">TechLead</span><span class="text-gray-500 text-xs">2小时前</span></div><p class="text-gray-400 text-sm mt-1">陈老师的经历太丰富了！从谷歌到创业，期待能学习到宝贵的经验！🚀</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800"><div class="max-w-7xl mx-auto text-center text-gray-500 text-sm">© 2025 点时成金科技集团. All rights reserved.</div></footer>
+</body>
+</html>

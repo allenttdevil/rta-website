@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traugott Kaminski 卡明斯基 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #0a0a0f, #14141f);
+      color: white;
+      min-height: 100vh;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    }
+    .avatar-container {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="preview.html" class="text-2xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-6 text-gray-400">
+            <a href="marketplace.html" class="hover:text-white transition-colors">市场</a>
+            <a href="celebrities.html" class="text-white">名人</a>
+            <a href="#" class="hover:text-white transition-colors">收藏</a>
+          </div>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">
+            连接钱包
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 名人头部信息 -->
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- 左侧头像 -->
+        <div class="lg:w-1/3">
+          <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+            <div class="avatar-container">
+              <img src="images/celebrities/kaminski.png" alt="卡明斯基">
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-sm">💼 商业</span>
+          </div>
+        </div>
+
+        <!-- 右侧信息 -->
+        <div class="lg:w-2/3">
+          <h1 class="text-4xl font-bold mb-2">Traugott Kaminski</h1>
+          <p class="text-xl text-gray-400 mb-4">卡明斯基 · "中国游艇教父"</p>
+          <p class="text-gray-400 mb-6">德国籍游艇专家，常驻香港，被业界誉为"中国游艇教父"。2003年以Sunseeker中国区CEO身份将首批豪华游艇引入中国内地，被多家媒体认定为中国游艇生活方式的启蒙者。此后先后领导Sunseeker China、Sanlorenzo China等品牌在大中华区的发展，并于2016年创立T.I.S.G.-Asia，推动多艘30-50米级超级游艇在亚洲的销售与包船业务。</p>
+          
+          <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">TR-VAP</div>
+              <div class="text-xl font-bold gradient-text">$4,000/h</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">时碎卡总量</div>
+              <div class="text-xl font-bold gradient-text">208,800</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">首次发行量</div>
+              <div class="text-xl font-bold gradient-text">20,880</div>
+            </div>
+          </div>
+          
+          <!-- 交易按钮 -->
+          <a href="trade-kaminski.html" class="inline-block w-full sm:w-auto px-8 py-3 mb-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium text-center hover:opacity-90 transition-opacity">
+            立即交易
+          </a>
+
+          <!-- 标签导航 -->
+          <div class="flex gap-2 border-b border-gray-800 pb-4">
+            <button class="px-4 py-2 rounded-full tab-active text-sm font-medium">简介</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">商品(3)</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">资讯</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">发行数据</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">动态</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 简介内容 -->
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- 左侧主要介绍 -->
+        <div class="lg:col-span-2 space-y-8">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">名人简介</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">Traugott Kaminski（中文常译：卡明斯基），德国籍游艇专家，常驻香港，被业界誉为"中国游艇教父"。他在2003年以Sunseeker中国区CEO身份，将首批豪华游艇引入中国内地，被多家媒体认定为中国游艇生活方式的启蒙者。</p>
+            <p class="text-gray-400 leading-relaxed mb-4">此后先后领导Sunseeker China、Sanlorenzo China等品牌在大中华区的发展，并于2016年创立T.I.S.G.-Asia，独家代表意大利顶级游艇集团The Italian Sea Group旗下Admiral与Tecnomar品牌，推动多艘30-50米级超级游艇在亚洲的销售与包船业务，长期位列《Yacht Style》等媒体评选的"亚洲游艇领袖人物"之列。</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">主要成就</h2>
+            <div class="space-y-4">
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">1995年7月</div>
+                <div>
+                  <div class="font-medium">中国现代游艇商业化的"开埠者"与奠基人</div>
+                  <p class="text-sm text-gray-400">自首次引入游艇起，被公认为是中国游艇产业的启蒙者和市场开拓第一人</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">1995年10月</div>
+                <div>
+                  <div class="font-medium">首艘豪华游艇成功引入</div>
+                  <p class="text-sm text-gray-400">完成首艘进口豪华游艇对华交付，实现中国现代游艇市场从"0到1"的突破</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2003年</div>
+                <div>
+                  <div class="font-medium">创立Sunseeker China</div>
+                  <p class="text-sm text-gray-400">将首批豪华游艇引入中国内地，被多家媒体认定为中国游艇生活方式的启蒙者</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2006年9月</div>
+                <div>
+                  <div class="font-medium">创纪录完成博星超级游艇交易</div>
+                  <p class="text-sm text-gray-400">完成一笔震惊亚太市场的超30米博星游艇交易，确立了该品牌作为"海上法拉利"的巅峰地位</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2008年6月</div>
+                <div>
+                  <div class="font-medium">中国游艇后市场服务体系的"定义者"</div>
+                  <p class="text-sm text-gray-400">通过发布服务标准，系统构建了行业公认的游艇"购、用、养、玩"全生命周期服务体系</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2010年11月</div>
+                <div>
+                  <div class="font-medium">游艇产业发展的"权威风向标"</div>
+                  <p class="text-sm text-gray-400">其市场分析与观点通过胡润等权威平台发布，被主流财经媒体与高净值人群奉为决策参考的圭臬</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2015年5月</div>
+                <div>
+                  <div class="font-medium">中国游艇圈层文化与生活方式的"缔造者"</div>
+                  <p class="text-sm text-gray-400">通过创建顶级船东社群与活动，将游艇从奢侈资产升维为高端圈层文化与生活方式的象征</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧统计数据 -->
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">发行数据</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between">
+                <span class="text-gray-400">TR-VAP</span>
+                <span class="font-medium">$4,000/h</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">年度小时</span>
+                <span class="font-medium">58h</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">时间资产</span>
+                <span class="font-medium">$232,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">基础估值</span>
+                <span class="font-medium">$301,600</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">最终估值</span>
+                <span class="font-medium gradient-text">$361,920</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">时碎卡总量</span>
+                <span class="font-medium">208,800</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">首次发行量</span>
+                <span class="font-medium">20,880 (10%)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">时碎卡单价</span>
+                <span class="font-medium">$1.73</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">商品统计</h3>
+            <div class="space-y-2">
+              <div class="flex justify-between">
+                <span class="text-gray-400">线上商品</span>
+                <span class="font-medium">1个</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">线下商品</span>
+                <span class="font-medium">2个</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品列表 -->
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">时间资产商品</h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 商品1 -->
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-xs">线上</span>
+            <span class="px-2 py-1 rounded bg-gray-700 text-xs">教学</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">「风浪之上」奢侈品中国战略闭门课</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察中国法则，破译天价交易密码。由"中国游艇教父"亲自操盘的实战推演，用二十年将亿级游艇卖给中国第一批隐形富豪的拓荒史。</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">时长</span>
+              <span>120min/次</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">名额</span>
+              <span>1人/次</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">频率</span>
+              <span>20次/年</span>
+            </div>
+          </div>
+          
+          <a href="product-kaminski-1.html" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity text-center block">
+            查看详情
+          </a>
+        </div>
+
+        <!-- 商品2 -->
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span>
+            <span class="px-2 py-1 rounded bg-gray-700 text-xs">活动</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">「航海启蒙」卡明斯基游艇下午茶</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察航海世界，开启启蒙之旅。由"中国游艇之父"亲自引领的深度航海文化探索，从码头沙龙登上精选游艇。</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">时长</span>
+              <span>180min/次</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">名额</span>
+              <span>1人/次</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">频率</span>
+              <span>3次/年</span>
+            </div>
+          </div>
+          
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">
+            查看详情
+          </button>
+        </div>
+
+        <!-- 商品3 -->
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span>
+            <span class="px-2 py-1 rounded bg-gray-700 text-xs">教学</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">「夜航书房」游艇生活方式讲堂</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察财富演变，静泊思想航站。在静泊都市港湾的豪华游艇上为您个人举办的夜间高端闭门对话。</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">时长</span>
+              <span>180min/次</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">名额</span>
+              <span>1人/次</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">频率</span>
+              <span>3次/年</span>
+            </div>
+          </div>
+          
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">
+            查看详情
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">最新资讯</h2>
+      
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-bold mb-2">杜塞游艇展｜ADAMAS-T.I.S.G. ASIA LIMITED 推出亚洲超级游艇租赁舰队</h3>
+            <p class="text-gray-400 text-sm mb-3">Traugott Kaminski评论道："对于杰出人士来说，超级游艇租赁是终极体验。它能让人平静放松，也能让人血液奔涌，让人兴奋，让家人温暖。对于企业来说，租一艘超级游艇是接待VIP客户、奖励员工、董事会会议和产品展示的高效平台。在安德思资产管理公司的大力支持下，我们新合资公司将为豪华游艇租船业务树立标杆。"</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+              <span>路演德国公众号</span>
+              <span>2020年1月</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态 -->
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">名人动态</h2>
+      
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+            <span class="text-lg">🚢</span>
+          </div>
+          
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="font-bold">Traugott Kaminski 卡明斯基</span>
+              <span class="text-gray-500 text-sm">刚刚入驻</span>
+            </div>
+            
+            <p class="text-gray-300 mb-4">
+              非常荣幸加入点时成金平台！作为将游艇文化引入中国的先行者，我期待通过这个平台与更多热爱航海、追求品质生活的朋友们交流。在这里，我将分享三十年来在游艇行业的所见所闻，以及对中国高端生活方式演变的观察与思考。欢迎大家来我的"夜航书房"做客！
+            </p>
+            
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                <span>1,286</span>
+              </button>
+              
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+                <span>342</span>
+              </button>
+              
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                </svg>
+                <span>分享</span>
+              </button>
+            </div>
+
+            <!-- 评论区 -->
+            <div class="mt-6 pt-6 border-t border-gray-700/50">
+              <div class="flex gap-3 mb-4">
+                <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">👤</div>
+                <div class="flex-1">
+                  <input type="text" placeholder="写下你的评论..." class="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm focus:outline-none focus:border-indigo-500">
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-xs">A</div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-medium text-sm">Alex</span>
+                      <span class="text-gray-500 text-xs">2小时前</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-1">太期待了！一直想深入了解游艇文化，终于有机会向行业教父学习了！🚢</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-xs">L</div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-medium text-sm">Lisa</span>
+                      <span class="text-gray-500 text-xs">5小时前</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-1">卡明斯基先生的经历太传奇了，从0到1开拓中国游艇市场，这种开拓精神值得学习！</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto text-center text-gray-500 text-sm">
+      © 2025 点时成金科技集团. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // 标签切换功能
+    const tabs = document.querySelectorAll('button');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        // 这里可以添加切换内容的逻辑
+      });
+    });
+  </script>
+</body>
+</html>

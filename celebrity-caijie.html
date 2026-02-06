@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>财姐水晶 - 点时成金</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to bottom, #0a0a0f, #14141f); color: white; min-height: 100vh; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #fbbf24 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tab-active { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    .avatar-container { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+    .avatar-container img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  </style>
+</head>
+<body>
+  <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="preview.html" class="text-2xl font-bold gradient-text">点时成金</a>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-6 text-gray-400">
+            <a href="marketplace.html" class="hover:text-white transition-colors">市场</a>
+            <a href="celebrities.html" class="text-white">名人</a>
+            <a href="#" class="hover:text-white transition-colors">收藏</a>
+          </div>
+          <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-sm font-medium">连接钱包</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/3">
+          <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+            <div class="avatar-container"><img src="images/celebrities/caijie.jpg" alt="财姐水晶"></div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-sm">💼 商业</span>
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-sm">⭐ 达人</span>
+          </div>
+        </div>
+        <div class="lg:w-2/3">
+          <h1 class="text-4xl font-bold mb-2">财姐水晶</h1>
+          <p class="text-xl text-gray-400 mb-4">（本名吕柳霞）· 金融投资领域深耕者</p>
+          <p class="text-gray-400 mb-6">深耕金融领域15年的垂直类博主，现活跃于抖音、小红书、视频号、喜马拉雅等多个平台，全网粉丝累计超86万。上交上财双硕士学历，曾担任千亿基金高管、基金销售公司总经理，也是国内最早的基金组合管理人之一。</p>
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">TR-VAP</div>
+              <div class="text-xl font-bold gradient-text">$4,000/h</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">时碎卡总量</div>
+              <div class="text-xl font-bold gradient-text">336,960</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700/50">
+              <div class="text-sm text-gray-400 mb-1">首次发行量</div>
+              <div class="text-xl font-bold gradient-text">33,696</div>
+            </div>
+          </div>
+          
+          <!-- 交易按钮 -->
+          <a href="trade-caijie.html" class="inline-block w-full sm:w-auto px-8 py-3 mb-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium text-center hover:opacity-90 transition-opacity">
+            立即交易
+          </a>
+          
+          <div class="flex gap-2 border-b border-gray-800 pb-4">
+            <button class="px-4 py-2 rounded-full tab-active text-sm font-medium">简介</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">商品(3)</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">资讯</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">发行数据</button>
+            <button class="px-4 py-2 rounded-full bg-gray-800 text-sm font-medium hover:bg-gray-700 transition-colors">动态</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">名人简介</h2>
+            <p class="text-gray-400 leading-relaxed mb-4">财姐水晶，本名吕柳霞，一位深耕金融领域15年的垂直类博主，现活跃于抖音、小红书、视频号、喜马拉雅等多个平台，抖音账号为shuijing2026，全网粉丝累计超86万。</p>
+            <p class="text-gray-400 leading-relaxed mb-4">她拥有上交上财双硕士学历，曾担任千亿基金高管、基金销售公司总经理，也是国内最早的基金组合管理人之一，还曾获得马拉松冠军与期货大赛季军，兼具专业实力与多元经历。</p>
+            <p class="text-gray-400 leading-relaxed">其内容聚焦股市、黄金、基金等财经投资领域，秉持"真投资才敢说真话"的理念，用常识与逻辑解读市场，风格专业犀利且具陪伴感，部分短视频还获得监管机构认可，成为优秀投教内容。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h2 class="text-xl font-bold mb-4">主要成就</h2>
+            <div class="space-y-4">
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2016年3月</div>
+                <div><div class="font-medium">全国交易大赛入围者</div><p class="text-sm text-gray-400">在海通期货全国交易大赛中脱颖而出，早期展示专业交易能力</p></div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2019年6月</div>
+                <div><div class="font-medium">基金与资产管理高管</div><p class="text-sm text-gray-400">担任基金销售管理及资产管理高管职位，积累深厚金融市场、资产配置与组合管理经验</p></div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-24 text-sm text-gray-500">2022年5月</div>
+                <div><div class="font-medium">专业财经内容创作者</div><p class="text-sm text-gray-400">以"财姐水晶"账号在全网分享市场分析与长期投资逻辑，成为热门财经自媒体影响力人物</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+            <h3 class="font-bold mb-4">发行数据</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between"><span class="text-gray-400">TR-VAP</span><span class="font-medium">$4,000/h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">年度小时</span><span class="font-medium">72h</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时间资产</span><span class="font-medium">$288,000</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">基础估值</span><span class="font-medium">$374,400</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">最终估值</span><span class="font-medium gradient-text">$449,280</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡总量</span><span class="font-medium">336,960</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">首次发行量</span><span class="font-medium">33,696 (10%)</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">时碎卡单价</span><span class="font-medium">$1.33</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">时间资产商品</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-xs">线上</span>
+            <span class="px-2 py-1 rounded bg-gray-700 text-xs">聊天</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">「真投资」市场认知校准交流会</h3>
+          <p class="text-sm text-gray-400 mb-4">洞察市场本质，校准决策思维。财姐水晶的「真投资」市场认知校准交流会，通过远程视频方式，为您提供专业的市场洞察与认知梳理。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>120min/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>24次/年</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2 py-1 rounded bg-green-500/20 text-green-400 text-xs">线下</span>
+            <span class="px-2 py-1 rounded bg-gray-700 text-xs">活动</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">「长期主义」投资人生私享会</h3>
+          <p class="text-sm text-gray-400 mb-4">突破短期波动，探索长期价值。财姐水晶的「长期主义」投资人生私享会，是一次通向稳健财富与平衡人生的深度探索。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">时长</span><span>240min/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>1人/次</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-500">频率</span><span>24次/年</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-xs">实物</span>
+            <span class="px-2 py-1 rounded bg-gray-700 text-xs">书籍</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2">签名财经指南图册</h3>
+          <p class="text-sm text-gray-400 mb-4">限量20份，智慧与时间的可视化典藏。财姐水晶签名版《财经指南图册》，是一款独一无二的限量收藏品。</p>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm"><span class="text-gray-500">名额</span><span>限量20份</span></div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-medium hover:opacity-90 transition-opacity">查看详情</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">最新资讯</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-bold mb-2">AI带飞的"内存涨价潮"：普通人怎么靠基金踩中风口？</h3>
+            <p class="text-gray-400 text-sm mb-3">2026年新年第一天，存储圈就炸了个大消息——三星、SK海力士要把服务器内存（DRAM）价格抬高70%！涨价背后是AI时代数据"跑太快"催生的刚需，也意味着整个存储产业正迎来实打实的高景气周期。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+              <span>财姐水晶笔记</span>
+              <span>2026年1月</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">名人动态</h2>
+      <div class="p-6 rounded-2xl bg-gray-800/30 border border-gray-700/50">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center flex-shrink-0"><span class="text-lg">💎</span></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2"><span class="font-bold">财姐水晶</span><span class="text-gray-500 text-sm">刚刚入驻</span></div>
+            <p class="text-gray-300 mb-4">大家好，我是财姐水晶！很荣幸加入点时成金平台。作为一名深耕金融市场15年的投资人，我将在这里分享我的投资心得、市场观察，以及对长期主义投资理念的思考。期待与各位投资者一起，用常识与逻辑洞察市场，共同成长！</p>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg><span>2,156</span></button>
+              <button class="flex items-center gap-2 hover:text-indigo-400 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg><span>486</span></button>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700/50">
+              <div class="flex gap-3 mb-4">
+                <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">👤</div>
+                <div class="flex-1"><input type="text" placeholder="写下你的评论..." class="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm focus:outline-none focus:border-indigo-500"></div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-xs">W</div>
+                  <div><div class="flex items-center gap-2"><span class="font-medium text-sm">王 investor</span><span class="text-gray-500 text-xs">1小时前</span></div><p class="text-gray-400 text-sm mt-1">终于等到财姐入驻！一直关注您的财经分析，受益匪浅！📈</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto text-center text-gray-500 text-sm">© 2025 点时成金科技集团. All rights reserved.</div>
+  </footer>
+</body>
+</html>
